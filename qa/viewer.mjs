@@ -6,7 +6,7 @@ import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { createHash } from 'node:crypto'
 import { makePdf } from './pdf.mjs'
-import { addDocs, buildHtml, parseLines } from '../generator/src/lib.js'
+import { addDocs, buildHtml, parseLines } from './markup.js'
 
 const PDF = makePdf(3)
 const SHA = `sha256-${createHash('sha256').update(PDF).digest('base64')}`

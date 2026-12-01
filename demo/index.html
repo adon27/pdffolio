@@ -22,7 +22,48 @@
   <a class="pdffolio-yl-row" data-pdffolio-kick="Demo" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample document (flipbook)" data-pdffolio-flip href="./sample.pdf"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample document as a flipbook</span></span></a>
 </div>
 
-<p>Make your own cards, grouped by year, with <a href="../dist/card-generator.html">the card generator</a>.</p>
+
+<h2>List with year tabs</h2>
+<div class="pdffolio-ls">
+  <div class="pdffolio-tabs" role="tablist" aria-label="Year">
+    <button class="pdffolio-tab" role="tab" id="pf-t0" aria-controls="pf-p0" aria-selected="true" tabindex="0" type="button">2026 - 2027</button>
+    <button class="pdffolio-tab" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="false" tabindex="-1" type="button">2025 - 2026</button>
+  </div>
+  <div class="pdffolio-panel" role="tabpanel" id="pf-p0" aria-labelledby="pf-t0">
+    <ul class="pdffolio-rows">
+      <li class="pdffolio-row">
+        <span class="pdffolio-type">Report</span>
+        <div class="pdffolio-body"><h3 class="pdffolio-title">Sample report 2026</h3><p class="pdffolio-date">June 2026</p></div>
+        <a class="pdffolio-btn" href="./sample.pdf" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample report 2026">View report</a>
+      </li>
+    </ul>
+  </div>
+  <div class="pdffolio-panel" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1" hidden>
+    <ul class="pdffolio-rows">
+      <li class="pdffolio-row">
+        <span class="pdffolio-type">Report</span>
+        <div class="pdffolio-body"><h3 class="pdffolio-title">Sample report 2025</h3><p class="pdffolio-date">June 2025</p></div>
+        <a class="pdffolio-btn" href="./sample.pdf" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample report 2025">View report</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<h2>Accordion</h2>
+<div class="pdffolio-grps">
+  <section class="pdffolio-grp" data-pdffolio-group>
+    <h3 class="pdffolio-grp-h"><button class="pdffolio-grp-b" aria-controls="pf-g1" aria-expanded="true" type="button"><span class="pdffolio-grp-t">2026 - 2027</span><span class="pdffolio-grp-n">1 document</span></button></h3>
+    <div class="pdffolio-grp-p" id="pf-g1">
+      <div class="pdffolio-yl"><a class="pdffolio-yl-row" href="./sample.pdf" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample report 2026"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample report 2026</span><span class="pdffolio-yl-m"><span class="pdffolio-yl-tag">Report</span><span class="pdffolio-yl-date">June 2026</span></span></span></a></div>
+    </div>
+  </section>
+  <section class="pdffolio-grp" data-pdffolio-group>
+    <h3 class="pdffolio-grp-h"><button class="pdffolio-grp-b" aria-controls="pf-g2" aria-expanded="true" type="button"><span class="pdffolio-grp-t">2025 - 2026</span><span class="pdffolio-grp-n">1 document</span></button></h3>
+    <div class="pdffolio-grp-p" id="pf-g2">
+      <div class="pdffolio-yl"><a class="pdffolio-yl-row" href="./sample.pdf" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample report 2025"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample report 2025</span></span></a></div>
+    </div>
+  </section>
+</div>
 
 <script src="../dist/viewer.js" defer></script>
 </body>

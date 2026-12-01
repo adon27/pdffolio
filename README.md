@@ -1,50 +1,153 @@
 # pdffolio
 
-A drop-in PDF viewer for any web page or CMS. Paste one stylesheet, one script and some card links. Visitors click a card and the document opens in a full reader on the same page, with no plugin and no new tab.
+A drop-in PDF viewer for web pages. Add a few data attributes to your links, load one script and one stylesheet, and PDFs open in a full reader on the same page: no plugin, no new tab, no framework.
 
-- **Cards grouped by year:** white cards, a list with year tabs, or an accordion.
-- **Full reader (pdf.js):** zoom, fit width or page, thumbnails, contents panel, search, selectable text, working links, print, share a link to a page, full screen and download.
+- **Reader (pdf.js):** zoom, fit width or page, thumbnails, contents panel, search, selectable text, working links, print, share a link to a page, full screen and download.
 - **Flipbook:** two-page spreads with a page you can drag, single pages on phones, and an optional page sound.
-- **Fingerprint check:** give a card the file's SHA-256 and the viewer refuses to open the document if the file has changed.
-- **Card generator:** one HTML file you open in a browser. Paste PDF links, group them by year and copy the finished code.
-- **Safe for CMS pages:** builds no HTML from links, uses no `eval`, opens https documents only, and pins pdf.js with SRI.
+- **Card layouts:** plain cards, cards with year headings, a list with year tabs, an accordion, or year pills with "View more".
+- **Fingerprint check:** give a link the file's SHA-256 and the reader refuses to open the document if the file has changed.
+- **Safe by default:** builds no HTML from links, uses no `eval`, opens https documents only, and pins pdf.js with SRI.
+
+The viewer is plain JavaScript and works on any page. Apps built with React, Preact, Vue and similar can load it on demand through the [bridge](#use-from-an-app).
 
 ## Quick start
 
 ```html
 <link href="https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.css" rel="stylesheet">
 
-<div class="pdffolio-yl">
-  <a class="pdffolio-yl-row"
-     data-pdffolio-pdf="https://example.com/files/annual-report-2026.pdf"
-     data-pdffolio-title="Annual report 2026"
-     data-pdffolio-kick="Reports"
-     href="https://example.com/files/annual-report-2026.pdf">
-    <span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Annual report 2026</span></span>
-  </a>
-</div>
+<a href="https://example.com/files/report.pdf"
+   data-pdffolio-pdf="https://example.com/files/report.pdf"
+   data-pdffolio-title="Annual report 2026">Annual report 2026</a>
 
 <script src="https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.js" defer></script>
 ```
 
-The `href` stays a normal link, so the card still works if the script never loads.
+Any element with `data-pdffolio-pdf` opens in the reader. Keep `href` pointing at the file, so the link still works if the script never loads.
 
-The PDF must allow the page to read it: either the same site as the page, or one that sends `Access-Control-Allow-Origin`. If it can't be read, the viewer embeds the file and shows Download and Open buttons.
+The PDF must be readable by the page: either the same origin, or a server that sends `Access-Control-Allow-Origin`. If it can't be read, the reader embeds the file and shows Download and Open buttons.
 
-## Card attributes
+To pin an exact version, use `@1.1.0` in the URLs and add `integrity="sha384-…" crossorigin="anonymous"`. `npm run build` prints the hashes.
+
+## Link attributes
 
 | Attribute | What it does |
 | --- | --- |
-| `data-pdffolio-pdf` | The PDF address (https, or relative to the page). Required. |
-| `data-pdffolio-title` | Title shown in the reader. |
+| `data-pdffolio-pdf` | PDF address: https, or relative to the page. Required. |
+| `data-pdffolio-title` | Title shown in the reader. Default: `Document`. |
 | `data-pdffolio-kick` | Small heading above the title. |
-| `data-pdffolio-sha256` | `sha256-<base64>` of the file. If it doesn't match, the document isn't opened. |
-| `data-pdffolio-alt` | Other addresses for the same file, separated by `\|`. |
+| `data-pdffolio-sha256` | `sha256-<base64>` of the file. If the file doesn't match, it isn't opened. See [Fingerprints](#fingerprints). |
+| `data-pdffolio-alt` | Other addresses for the same file, separated by `\|`, tried if the first can't be read. |
 | `data-pdffolio-flip` | Open in flipbook view. |
 | `data-pdffolio-full` | Open in full screen. |
-| `data-pdffolio-autoopen` | Open this card when the page loads. |
+| `data-pdffolio-autoopen` | Open this link when the page loads. |
 
-Group options such as year tabs, accordion and "View more" are easiest to set up with the card generator.
+## Card layouts
+
+All layouts use the same link attributes. The classes give the styling, and the script adds tab, accordion and "View more" behaviour. Icons are optional: put any inline SVG in `.pdffolio-yl-ic` (left) or `.pdffolio-yl-go` (right).
+
+### Cards
+
+```html
+<div class="pdffolio-yl">
+  <a class="pdffolio-yl-row" href="https://example.com/files/report-2026.pdf"
+     data-pdffolio-pdf="https://example.com/files/report-2026.pdf"
+     data-pdffolio-title="Annual report 2026" data-pdffolio-kick="Reports">
+    <span class="pdffolio-yl-t">
+      <span class="pdffolio-yl-y">Annual report 2026</span>
+      <span class="pdffolio-yl-m">
+        <span class="pdffolio-yl-tag">Report</span>
+        <span class="pdffolio-yl-date">June 2026</span>
+      </span>
+    </span>
+  </a>
+  <!-- more .pdffolio-yl-row links -->
+</div>
+```
+
+### Cards with year headings
+
+Wrap the groups in `.pdffolio-ls` and put an `h3.pdffolio-year` before each group's `.pdffolio-yl`:
+
+```html
+<div class="pdffolio-ls">
+  <h3 class="pdffolio-year">2026 - 2027</h3>
+  <div class="pdffolio-yl"><!-- cards --></div>
+  <h3 class="pdffolio-year">2025 - 2026</h3>
+  <div class="pdffolio-yl"><!-- cards --></div>
+</div>
+```
+
+### List with year tabs
+
+```html
+<div class="pdffolio-ls">
+  <div class="pdffolio-tabs" role="tablist" aria-label="Year">
+    <button class="pdffolio-tab" role="tab" id="pf-t0" aria-controls="pf-p0" aria-selected="true" tabindex="0" type="button">2026 - 2027</button>
+    <button class="pdffolio-tab" role="tab" id="pf-t1" aria-controls="pf-p1" aria-selected="false" tabindex="-1" type="button">2025 - 2026</button>
+  </div>
+  <div class="pdffolio-panel" role="tabpanel" id="pf-p0" aria-labelledby="pf-t0">
+    <ul class="pdffolio-rows">
+      <li class="pdffolio-row">
+        <span class="pdffolio-type">Report</span>
+        <div class="pdffolio-body">
+          <h3 class="pdffolio-title">Annual report 2026</h3>
+          <p class="pdffolio-date">June 2026</p>
+        </div>
+        <a class="pdffolio-btn" href="https://example.com/files/report-2026.pdf"
+           data-pdffolio-pdf="https://example.com/files/report-2026.pdf"
+           data-pdffolio-title="Annual report 2026">View report</a>
+      </li>
+    </ul>
+  </div>
+  <div class="pdffolio-panel" role="tabpanel" id="pf-p1" aria-labelledby="pf-t1" hidden><!-- rows --></div>
+</div>
+```
+
+Arrow keys, Home and End move between tabs.
+
+### Accordion
+
+The first group starts open. Add `data-pdffolio-open` to a section to open it as well.
+
+```html
+<div class="pdffolio-grps">
+  <section class="pdffolio-grp" data-pdffolio-group>
+    <h3 class="pdffolio-grp-h">
+      <button class="pdffolio-grp-b" aria-controls="pf-g1" aria-expanded="true" type="button">
+        <span class="pdffolio-grp-t">2026 - 2027</span>
+        <span class="pdffolio-grp-n">1 document</span>
+      </button>
+    </h3>
+    <div class="pdffolio-grp-p" id="pf-g1">
+      <div class="pdffolio-yl"><!-- cards --></div>
+    </div>
+  </section>
+  <!-- more sections -->
+</div>
+```
+
+### Year pills with "View more"
+
+Each year shows up to `data-pdffolio-more` cards, then a View more button. Use `0` to show every card, or `data-pdffolio-overflow="scroll"` to show them all in a scrolling list instead.
+
+```html
+<div class="pdffolio-ls pdffolio-pl" data-pdffolio-more="6" data-pdffolio-overflow="more">
+  <div class="pdffolio-tabs" role="group" aria-label="Year">
+    <button class="pdffolio-tab" id="pf-t0" aria-controls="pf-p0" aria-expanded="true" type="button">2026 - 2027</button>
+    <button class="pdffolio-tab" id="pf-t1" aria-controls="pf-p1" aria-expanded="false" type="button">2025 - 2026</button>
+  </div>
+  <div class="pdffolio-pl-panel" role="region" id="pf-p0" aria-labelledby="pf-t0">
+    <div class="pdffolio-yl"><!-- cards --></div>
+  </div>
+  <div class="pdffolio-pl-panel" role="region" id="pf-p1" aria-labelledby="pf-t1">
+    <div class="pdffolio-yl"><!-- cards --></div>
+  </div>
+</div>
+```
+
+## Share links
+
+The reader's Share button copies a link such as `https://your.site/page#read=annual-report-2026&page=4`. Opening it finds the link on the page whose file name matches, switches to its tab or group, and opens the document at that page. Only links already on the page can be opened this way.
 
 ## Script options
 
@@ -52,60 +155,77 @@ Set these on the `viewer.js` script tag:
 
 | Attribute | What it does |
 | --- | --- |
-| `data-pdfjs-assets` | A folder with pdf.js's `cmaps/`, `standard_fonts/` and `wasm/`, if you host them yourself (see below). Default: the pinned `pdfjs-dist` package on jsDelivr. |
-| `data-flip-sound` | An audio file for flipbook page turns. Without it, a soft sound is made with the Web Audio API. |
+| `data-pdfjs-assets` | Folder with pdf.js's `cmaps/`, `standard_fonts/` and `wasm/`, if you host them yourself. Default: the pinned `pdfjs-dist` package on jsDelivr. |
+| `data-flip-sound` | Audio file for flipbook page turns. Without it, a soft sound is made with the Web Audio API. |
 
-## Events and API
+## JavaScript API
 
 ```js
-window.addEventListener('pdffolio:ready', () => {})
+window.addEventListener('pdffolio:ready', () => {
+  window.__pdffolio.open({ pdf: 'https://example.com/a.pdf', title: 'A document', startPage: 3 })
+})
 window.addEventListener('pdffolio:open', (e) => {})
 window.addEventListener('pdffolio:close', () => {})
 
-window.__pdffolio.open({ pdf: 'https://example.com/a.pdf', title: 'A document' })
 window.__pdffolio.close()
+window.__pdffolio.isOpen()
 ```
 
-From a bundled app (React and similar), `pdffolio/bridge` loads the viewer only when it's first needed:
+`open()` takes the same options as the link attributes: `pdf`, `title`, `kick`, `sha256`, `alt`, `flip`, `full` and `startPage`.
+
+## Use from an app
+
+`src/bridge.js` loads the viewer only when it's first needed, and falls back to opening the file in a new tab if the viewer can't load:
 
 ```js
-import { setViewerBase, openShared, warmOnIntent } from 'pdffolio/bridge'
+import { setViewerBase, warmOnIntent, openShared } from 'pdffolio/bridge'
+
 setViewerBase('https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist')
-warmOnIntent()
-openShared({ pdf: 'https://example.com/a.pdf', title: 'A document' })
+warmOnIntent() // start loading when a pointer or keyboard focus reaches a PDF link
+
+button.addEventListener('click', () => openShared({ pdf: 'https://example.com/a.pdf', title: 'A document' }, button))
+```
+
+## Fingerprints
+
+`data-pdffolio-sha256` is the SHA-256 of the file in base64, prefixed with `sha256-`:
+
+```bash
+echo "sha256-$(openssl dgst -sha256 -binary report.pdf | base64)"
+```
+
+Or in Node:
+
+```js
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
+const sha = `sha256-${createHash('sha256').update(fs.readFileSync('report.pdf')).digest('base64')}`
 ```
 
 ## Theming
 
-The colours are CSS variables:
+The main colours are CSS variables:
 
 ```css
 :root { --pdffolio-ink: #083A6A; --pdffolio-accent: #C27700; }
 ```
 
-## Card generator
-
-Open `dist/card-generator.html` in a browser. Paste PDF links (one per line, optionally `link | card text`), choose the year and look, optionally add fingerprints by dropping the PDF files in, and copy the code. You can also paste existing card code back in to edit it.
-
-To make snippets that load the viewer from your own copy, build with `PDFFOLIO_BASE=https://your-host/pdffolio/ npm run build`.
-
 ## Hosting it yourself
 
-Copy `dist/viewer.js` and `dist/viewer.css` to any static host. `npm run build` prints SRI hashes for `integrity="..."`.
+Copy `dist/viewer.js` and `dist/viewer.css` to any static host and load them from there.
 
-To stop loading pdf.js helper files from jsDelivr, run `npm run pdfjs-assets`. It downloads the pinned `pdfjs-dist`, checks it against the npm registry hash and the SRI pins in the engine, and writes `pdfjs/<version>/`. Upload that folder and set `data-pdfjs-assets` to it.
+To stop loading pdf.js helper files from jsDelivr, run `npm run pdfjs-assets`. It downloads the pinned `pdfjs-dist`, checks it against the npm registry hash and the SRI pins in the engine, and writes `pdfjs/<version>/`. Upload that folder and set `data-pdfjs-assets` to its address.
 
 ## Development
 
 ```bash
 npm install
-npm run build        # dist/viewer.js, dist/viewer.css, dist/card-generator.html
-npm test             # unit tests
-npm run qa:viewer    # browser checks (Playwright, Chromium)
-npm run qa:cardgen
+npm run build       # dist/viewer.js and dist/viewer.css, with SRI hashes
+npm test            # unit tests
+npm run qa:viewer   # browser checks (Playwright with Chromium)
 ```
 
-The demo is at `demo/`: build first, serve the repository folder (for example `python3 -m http.server`) and open `/demo/`.
+`demo/` has a working page: build first, serve the repository folder (for example `python3 -m http.server`) and open `/demo/`.
 
 ## License
 

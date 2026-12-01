@@ -1,14 +1,13 @@
 {
   "name": "pdffolio",
-  "version": "1.0.0",
-  "description": "Drop-in PDF viewer for any web page or CMS: PDF cards grouped by year, a full pdf.js reader with print, share, contents and flipbook, and an optional fingerprint check.",
+  "version": "1.1.0",
+  "description": "Drop-in PDF viewer for developers: add data attributes to links and PDFs open in a full pdf.js reader with print, share, contents, flipbook and an optional fingerprint check.",
   "license": "Apache-2.0",
   "author": "Adon Dominic",
   "type": "module",
   "files": [
     "dist/viewer.js",
     "dist/viewer.css",
-    "dist/card-generator.html",
     "src/bridge.js"
   ],
   "exports": {
@@ -18,14 +17,10 @@
     "build": "node tools/build.mjs",
     "test": "node --test test/",
     "qa:viewer": "node qa/viewer.mjs",
-    "qa:cardgen": "node qa/cardgen.mjs",
     "pdfjs-assets": "node tools/pdfjs-assets.mjs"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.2.1",
     "playwright-core": "1.64.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "vite": "^8.3.6"
   }
 }
