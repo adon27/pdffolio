@@ -1,14 +1,26 @@
 # pdffolio
 
-A drop-in PDF viewer for web pages. Add a few data attributes to your links, load one script and one stylesheet, and PDFs open in a full reader on the same page: no plugin, no new tab, no framework.
+A drop-in PDF reader for the web. Mark up your links with a few data attributes, add one script and one stylesheet, and PDFs open in a full reader on the same page.
 
-- **Reader (pdf.js):** zoom, fit width or page, thumbnails, contents panel, search, selectable text, working links, print, share a link to a page, full screen and download.
-- **Flipbook:** two-page spreads with a page you can drag, single pages on phones, and an optional page sound.
-- **Card layouts:** plain cards, cards with year headings, a list with year tabs, an accordion, or year pills with "View more".
-- **Fingerprint check:** give a link the file's SHA-256 and the reader refuses to open the document if the file has changed.
-- **Safe by default:** builds no HTML from links, uses no `eval`, opens https documents only, and pins pdf.js with SRI.
+[![CI](https://github.com/adon27/pdffolio/actions/workflows/ci.yml/badge.svg)](https://github.com/adon27/pdffolio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/tag/adon27/pdffolio?label=release)](https://github.com/adon27/pdffolio/tags)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-The viewer is plain JavaScript and works on any page. Apps built with React, Preact, Vue and similar can load it on demand through the [bridge](#use-from-an-app).
+**[Live demo](https://adon27.github.io/pdffolio/demo/)**
+
+![The reader showing page 2 of a report, with thumbnails on the left](.github/assets/reader.png)
+
+## Features
+
+- pdf.js reader with zoom, fit to width or page, thumbnails, outline, search, text selection and working links
+- Print, download, full screen, and share links that open a document at a given page
+- Flipbook view with two-page spreads and drag-to-turn pages, single pages on phones
+- Card layouts: plain cards, year headings, year tabs, accordion, and year pills with "View more"
+- Optional SHA-256 check that refuses to open a file that has changed
+- No framework and no build step for users: about 28 KB of JavaScript gzipped, and pdf.js loads only when a document is opened
+- Never builds HTML from link data, no `eval`, https only, pdf.js pinned with SRI
+
+![Flipbook view showing a two-page spread](.github/assets/flipbook.png)
 
 ## Quick start
 
@@ -225,8 +237,10 @@ npm test            # unit tests
 npm run qa:viewer   # browser checks (Playwright with Chromium)
 ```
 
-`demo/` has a working page: build first, serve the repository folder (for example `python3 -m http.server`) and open `/demo/`.
+To try the demo locally, build, serve the repository folder (for example `python3 -m http.server`) and open `/demo/`.
 
 ## License
 
-Apache-2.0. See `LICENSE` and `NOTICE`. The viewer loads [PDF.js](https://github.com/mozilla/pdf.js) (Mozilla, Apache-2.0).
+Copyright © 2026 Adon Dominic. Licensed under the [Apache License 2.0](LICENSE).
+
+The reader is built on [PDF.js](https://github.com/mozilla/pdf.js) by Mozilla, also Apache-2.0. See [NOTICE](NOTICE).
