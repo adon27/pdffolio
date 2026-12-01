@@ -4,8 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
 ### Added
 
+- Project website with security, reliability and install sections, published to GitHub Pages.
+- A brochure PDF in the demo, made with `npm run brochure`.
+- npm package entry points: `pdffolio`, `pdffolio/viewer.css` and `pdffolio/bridge`; `NOTICE` ships with the package.
 - Screenshots and a live demo link in the README.
 - CI workflow that runs the unit tests, the build and the browser checks.
 
@@ -29,6 +34,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - First public release: the viewer, card layouts, flipbook, fingerprint check, bridge for apps, tests and demo.
 
-[Unreleased]: https://github.com/adon27/pdffolio/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/adon27/pdffolio/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/adon27/pdffolio/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/adon27/pdffolio/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/adon27/pdffolio/releases/tag/v1.0.0

@@ -3,10 +3,10 @@
 A drop-in PDF reader for the web. Mark up your links with a few data attributes, add one script and one stylesheet, and PDFs open in a full reader on the same page.
 
 [![CI](https://github.com/adon27/pdffolio/actions/workflows/ci.yml/badge.svg)](https://github.com/adon27/pdffolio/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/tag/adon27/pdffolio?label=release)](https://github.com/adon27/pdffolio/tags)
+[![npm](https://img.shields.io/npm/v/pdffolio)](https://www.npmjs.com/package/pdffolio)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**[Live demo](https://adon27.github.io/pdffolio/demo/)**
+**[Website](https://adon27.github.io/pdffolio/)** · **[Live demo](https://adon27.github.io/pdffolio/demo/)** · **[Brochure (PDF)](https://adon27.github.io/pdffolio/demo/pdffolio-brochure.pdf)**
 
 ![The reader showing page 2 of a report, with thumbnails on the left](.github/assets/reader.png)
 
@@ -21,6 +21,19 @@ A drop-in PDF reader for the web. Mark up your links with a few data attributes,
 - Never builds HTML from link data, no `eval`, https only, pdf.js pinned with SRI
 
 ![Flipbook view showing a two-page spread](.github/assets/flipbook.png)
+
+## Install
+
+Load it from a CDN (shown below), or install it from npm:
+
+```bash
+npm install pdffolio
+```
+
+```js
+import 'pdffolio'             // the viewer: wires up every [data-pdffolio-pdf] link
+import 'pdffolio/viewer.css'
+```
 
 ## Quick start
 
@@ -238,6 +251,8 @@ npm run qa:viewer   # browser checks (Playwright with Chromium)
 ```
 
 To try the demo locally, build, serve the repository folder (for example `python3 -m http.server`) and open `/demo/`.
+
+The project website lives in `site/` and is published to GitHub Pages with the viewer and demo on every push to `main`. `npm run brochure` rebuilds the brochure PDF from `site/brochure/brochure.html`.
 
 ## License
 

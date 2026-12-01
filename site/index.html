@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pdffolio: a PDF reader for any web page</title>
+<meta name="description" content="pdffolio is an open-source PDF reader for websites. Add one script and a data attribute to your links, and PDFs open in a full reader on the same page.">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta property="og:title" content="pdffolio: a PDF reader for any web page">
+<meta property="og:description" content="Add one script and a data attribute to your links. PDFs open in a full reader on the same page, with search, print, share links and a flipbook.">
+<meta property="og:image" content="https://adon27.github.io/pdffolio/assets/og.png">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('mo-js','sc-js');setTimeout(()=>document.documentElement.classList.add('mo-safe','sc-safe'),2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #05070c; --p-surface: #0d1322; --p-ink: #f2f5ff; --p-muted: #9aa3b8;
+  --p-accent: #6e9bff; --p-accent-ink: #05070c; --p-action: #2f6bff; --p-action-ink: #ffffff;
+  --p-inv-bg: #eef2ff; --p-inv-surface: #ffffff; --p-inv-ink: #05070c; --p-inv-muted: #46506a;
+  --p-inv-accent: #1f56f0; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f56f0; --p-inv-action-ink: #ffffff;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+  color-scheme: dark;
+  --blue: #2f6bff; --line: #1b2438; --glow: rgba(47,107,255,.45);
+  --ground-bg: #0e1d45; --ground-surface: #14295f; --ground-ink: #f2f5ff; --ground-muted: #b4c0de; --ground-accent: #8fb0ff;
+}
+
+</style>
+<link rel="stylesheet" href="assets/scenes/scenes.css">
+<link rel="stylesheet" href="assets/scenes/powers-of-ten-pullback/scene.css">
+<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="stylesheet" href="dist/viewer.css">
+<style>
+  [data-big-scene="powers-of-ten-pullback"] .pb__ground, #features .panel { background: radial-gradient(80% 70% at 30% 0%, #2457d6 0%, transparent 60%), radial-gradient(60% 60% at 90% 100%, rgba(63,208,255,.35), transparent 65%), #0b1638; }
+  .nav__logo .logo-mark { width: 18px; height: 22px; border: 1.5px solid currentColor; border-radius: 2px; position: relative; display: inline-block; }
+  .nav__logo .logo-mark::after { content: ""; position: absolute; right: -1.5px; top: -1.5px; width: 8px; height: 8px; background: var(--blue); clip-path: polygon(0 0, 100% 100%, 100% 0); }
+  .hero--triptych { background: radial-gradient(60% 46% at 50% 0%, rgba(47,107,255,.22), transparent 70%); }
+  .hero h1 em { font-style: normal; color: var(--p-accent); }
+  .hero-facts-mini { margin-top: 28px; display: grid; gap: 6px; font: 400 13px/1.5 var(--font-mono); color: var(--p-muted); }
+  .hero-facts-mini b { color: var(--p-ink); font-weight: 500; }
+  .ly-collage { background: radial-gradient(70% 60% at 20% 15%, rgba(47,107,255,.55), transparent 60%), radial-gradient(60% 60% at 85% 90%, rgba(63,208,255,.25), transparent 60%), linear-gradient(160deg, #0a1430, #05070c 70%); border: 1px solid var(--line); }
+  .ly-piece.pc { background: var(--p-surface); border: 1px solid #22304f; color: var(--p-ink); box-shadow: 0 30px 60px -25px rgba(0,0,0,.8); }
+  .pc-cards { padding: 4%; display: grid; gap: 8px; }
+  .pc-card { display: flex; align-items: center; gap: 12px; border: 1px solid #22304f; border-radius: 4px; padding: 10px 12px; }
+  .pc-card.is-on { border-color: var(--blue); background: rgba(47,107,255,.1); }
+  .pc-card i { width: 20px; height: 26px; border: 1.5px solid #3a4a70; border-radius: 2px; flex: none; }
+  .pc-card.is-on i { border-color: var(--p-accent); }
+  .pc-card b { display: block; font: 500 14px var(--font-text); }
+  .pc-card small { font: 400 11.5px var(--font-mono); color: var(--p-muted); }
+  .pc-link { padding: 4% 5%; font: 400 13px/1.5 var(--font-mono); color: var(--p-muted); word-break: break-all; }
+  .pc-link b { color: var(--p-accent); font-weight: 400; }
+  .pc-sha { padding: 5%; font: 400 12.5px/1.6 var(--font-mono); color: var(--p-muted); }
+  .pc-sha code { display: block; color: #a9bdff; margin: 8px 0 16px; word-break: break-all; }
+  .pc-sha span { display: inline-block; padding: 5px 9px; border-radius: 3px; margin: 0 6px 6px 0; }
+  .pc-sha .ok { color: #6cf0b0; border: 1px solid #1f5b45; }
+  .pc-sha .no { color: #ff9a9a; border: 1px solid #5b2730; }
+  .pc-spread { display: grid; place-items: center; background: linear-gradient(180deg, #141d33, #0b101b) !important; }
+  .pc-spread .sp { display: flex; width: 74%; aspect-ratio: 1.5; box-shadow: 0 30px 60px -20px #000; }
+  .pc-spread .sp div { flex: 1; background: #fbfcff; padding: 8%; }
+  .pc-spread .sp div + div { background: linear-gradient(90deg, #dfe5f3, #fbfcff 22%); }
+  .pc-spread .sp i { display: block; height: 4px; background: #d0d7e6; margin-bottom: 6px; border-radius: 2px; }
+  .pc-spread .sp i.h { height: 9px; width: 55%; background: #0f3b5f; margin-bottom: 10px; }
+  .pc-layouts { padding: 5%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pc-layouts span { border: 1px solid #22304f; border-radius: 4px; display: grid; align-content: start; gap: 5px; padding: 8px; }
+  .pc-layouts span.is-on { border-color: var(--blue); }
+  .pc-layouts span i { height: 9px; border-radius: 2px; background: #1b2438; }
+
+  /* the reader UI, as the scene's screen and the collage's first piece */
+  .rdr { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; background: #0d1322; color: var(--p-ink); font-family: var(--font-text); overflow: hidden; }
+  .rdr__bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px var(--font-mono); color: var(--p-muted); white-space: nowrap; overflow: hidden; }
+  .rdr__bar .t { color: var(--p-ink); font: 500 13px var(--font-text); }
+  .rdr__bar .sp { flex: 1; }
+  .rdr__bar .ic2 { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; border: 1px solid var(--line); flex: none; }
+  .rdr__bar .ic2.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .rdr__bar .ic2 svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .rdr__body { display: grid; grid-template-columns: 17% 1fr; min-height: 0; }
+  .rdr__thumbs { border-right: 1px solid var(--line); padding: 12px; display: grid; align-content: start; gap: 10px; background: #0a0f1a; }
+  .rdr__th { aspect-ratio: .72; background: #f7f8fb; border-radius: 2px; border: 2px solid transparent; padding: 8px; display: grid; align-content: start; gap: 4px; }
+  .rdr__th.on { border-color: var(--blue); }
+  .rdr__th i { height: 3px; background: #c9d1e3; border-radius: 2px; }
+  .rdr__th i.h { height: 6px; width: 60%; background: #2a3a66; }
+  .rdr__page { background: #141b2c; padding: 3% 4%; display: flex; justify-content: center; overflow: hidden; }
+  .doc { background: #fbfcff; color: #162033; width: 100%; max-width: 620px; padding: 5% 6%; border-radius: 2px; box-shadow: 0 20px 50px -20px #000; font-family: Georgia, serif; }
+  .doc h4 { font: 700 22px system-ui, sans-serif; color: #0f3b5f; border-bottom: 2px solid #d9a441; padding-bottom: 6px; margin: 0 0 14px; }
+  .doc .st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .doc .st div { border: 1px solid #d6dde6; border-radius: 4px; padding: 8px 10px; font: 600 18px system-ui, sans-serif; color: #0f3b5f; }
+  .doc .st small { display: block; font: 400 10px system-ui, sans-serif; color: #5b6676; }
+  .doc p { font-size: 12.5px; line-height: 1.6; color: #2b3446; margin: 0 0 10px; }
+  .doc .bars { display: grid; gap: 6px; }
+  .doc .bars span { display: flex; align-items: center; gap: 8px; font: 10px system-ui, sans-serif; color: #2b3446; }
+  .doc .bars em { width: 62px; font-style: normal; }
+  .doc .bars i { height: 9px; background: #0f3b5f; border-radius: 2px; }
+  .pb__screen .rdr { font-size: 14px; }
+  @media (max-width: 767px) { .pb__screen .rdr { width: 640px; right: auto; } }
+
+  /* features (light band) */
+  #features .panel { --p-h: 260px; }
+  .lays { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 24px; height: 100%; align-content: center; }
+  .lay { border: 1px solid #d3dbf2; border-radius: 4px; padding: 10px; display: grid; align-content: start; gap: 7px; background: #fff; height: 200px; }
+  .lay.is-on { border-color: var(--p-inv-accent); box-shadow: 0 0 0 3px rgba(31,86,240,.15); }
+  .lay i { display: block; height: 22px; border-radius: 3px; border: 1px solid #d3dbf2; }
+  .lay i.y { height: 8px; width: 50%; background: #c7d3f4; border: 0; }
+  .lay i.acc { background: #e6ecfb; }
+  .lay .row { display: flex; gap: 4px; }
+  .lay .row i { flex: 1; height: 12px; }
+  .lay .row i.a { background: var(--p-inv-accent); border-color: var(--p-inv-accent); }
+  .lay .pl i { border-radius: 8px; flex: 0 0 30%; }
+  .lay i.more { height: 14px; width: 60%; justify-self: center; border-color: var(--p-inv-accent); }
+  .lay small { font: 500 10.5px var(--font-mono); color: #46506a; align-self: end; }
+  .lays[data-cycle] .lay { transition: border-color .3s, box-shadow .3s; }
+  .flip-vis { display: grid; place-items: center; height: 100%; perspective: 700px; }
+  .flip-vis .sp { display: flex; }
+  .flip-vis .sp span { width: 110px; height: 146px; background: #fff; border: 1px solid #d3dbf2; box-shadow: 0 14px 24px -14px rgba(0,0,0,.35); padding: 12px; display: grid; align-content: start; gap: 5px; }
+  .flip-vis .sp span:last-child { transform-origin: left; transform: rotateY(-22deg); background: linear-gradient(90deg, #e6ecfb, #fff 30%); }
+  .flip-vis .sp i { height: 4px; background: #d3dbf2; border-radius: 2px; }
+  .flip-vis .sp i.h { height: 8px; width: 60%; background: #1f3f7a; }
+  .mono-vis { height: 100%; display: grid; align-content: center; padding: 24px; gap: 12px; font: 400 13px/1.6 var(--font-mono); }
+  .mono-vis .box { background: #0b101b; color: #a9bdff; border-radius: 4px; padding: 14px; word-break: break-all; }
+  .mono-vis .box b { color: #6cf0b0; font-weight: 400; }
+  .mono-vis .url { border: 1px solid #d3dbf2; background: #fff; border-radius: 4px; padding: 14px; color: #46506a; word-break: break-all; }
+  .mono-vis .url b { color: var(--p-inv-accent); font-weight: 500; }
+  .swatches { display: flex; gap: 8px; } .swatches span { width: 40px; height: 40px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font: 500 12.5px var(--font-mono); border: 1px solid #d3dbf2; background: #fff; border-radius: 3px; padding: 7px 10px; color: #1c2540; }
+
+  /* why and security */
+  .diff__item { border-top: 1px solid var(--line); padding-top: 24px; display: grid; align-content: start; gap: 10px; }
+  .diff__n { font: 500 13px var(--font-mono); color: var(--p-accent); }
+  .diff__item p { color: var(--p-muted); }
+  .trust__h { margin-bottom: 20px; color: var(--p-accent); }
+  .mono-tag { font: 500 12px var(--font-mono); color: var(--p-accent); border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; align-self: start; }
+  #security .rows > li > p { color: var(--p-muted); }
+  @media (max-width: 1023px) { .diff .span-3 { grid-column: span 6; } }
+  @media (max-width: 639px) { .diff .span-3 { grid-column: 1 / -1; } }
+  /* install */
+  .steps { counter-reset: s; }
+  .step { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+  .step .n { font: 500 13px var(--font-mono); color: var(--p-accent); }
+  .code { position: relative; margin: 0; font: 400 13px/1.75 var(--font-mono); background: #03050a; border: 1px solid var(--line); border-radius: 4px; padding: 18px; color: #c8d3ee; white-space: pre; overflow-x: auto; }
+  .code .t { color: #7aa2ff; } .code .a { color: #7fd8ff; } .code .s { color: #9be7b9; } .code .c { color: #5c6680; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 500 12px var(--font-mono); color: var(--p-muted); background: #0d1322; border: 1px solid var(--line); border-radius: 3px; padding: 5px 9px; cursor: pointer; }
+  .copy:hover { color: var(--p-ink); border-color: var(--blue); }
+  .copy:active { transform: translateY(1px); }
+  .seg { display: inline-flex; gap: 4px; }
+  .seg button { font: 500 12px var(--font-mono); padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--p-muted); background: none; cursor: pointer; }
+  .seg button[aria-selected="true"] { border-color: var(--blue); color: #fff; background: rgba(47,107,255,.16); }
+
+  /* statement moment */
+  .mo-la__type { font-weight: 500; }
+  .mo-la__type .b { color: var(--p-accent); }
+
+  /* works with */
+  .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .stack > div { background: var(--p-bg); min-height: 160px; display: grid; justify-items: center; align-content: center; gap: 14px; font: 500 15px var(--font-text); color: var(--p-muted); }
+  .stack > div .ic-tile { background: #f2f5ff; }
+
+  /* close */
+  .close__word { color: var(--p-ink); } .close__word span { color: var(--blue); }
+  .cmd { display: inline-flex; align-items: center; gap: 14px; font: 400 15px var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 0 0 18px; background: var(--p-surface); height: 56px; }
+  .cmd b { color: var(--p-accent); font-weight: 400; }
+  .cmd .copy { position: static; height: 100%; border: 0; border-left: 1px solid var(--line); border-radius: 0 4px 4px 0; padding: 0 16px; }
+  @media (max-width: 767px) {
+    .lays { grid-template-columns: repeat(3, 1fr); } .lay { height: 140px; } .lay:nth-child(n+4) { display: none; }
+    .stack { grid-template-columns: repeat(2, 1fr); }
+    .rdr__thumbs { display: none; } .rdr__body { grid-template-columns: 1fr; }
+  }
+  [data-big-scene="powers-of-ten-pullback"] .pb__copy { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  #features .group + .grid .panel { --p-h: 200px; height: 200px; }
+  .mono-vis { font-size: 15px; padding: 28px; }
+  #security .rows > li { padding-block: 26px; }
+  #security .rows__name { font-size: 20px; letter-spacing: -.01em; }
+  #security .rows > li > p { font-size: 16px; }
+  #security .trust__h { font-size: 13px; }
+  .code { font-size: 14.5px; line-height: 1.85; padding: 24px; min-height: 280px; }
+  .step .n { font-size: 14px; }
+  .diff__item { padding-top: 32px; gap: 14px; }
+  .diff__item h3 { font-size: 26px; }
+  .diff__item p { font-size: 17px; }
+  [data-big-scene="powers-of-ten-pullback"] .pb__copy .btn--primary { background: var(--blue); color: #fff; }
+  [data-big-scene="powers-of-ten-pullback"] .pb__copy .btn--primary:hover { background: #3d77ff; }
+  .res { display: grid; gap: 8px; font-size: 13px; }
+  .res span { padding: 8px 12px; border-radius: 3px; background: #fff; }
+  .res .ok { color: #0b6b44; border: 1px solid #9fdcc0; } .res .no { color: #a12b2b; border: 1px solid #f1b8b8; }
+  .land { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: #c9d4f2; }
+  .land span:not(:nth-child(even)) { border: 1px solid rgba(255,255,255,.25); border-radius: 3px; padding: 6px 9px; }
+  .land .on { background: #fff; color: #0f5132; border-color: #fff !important; }
+  .tcard { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid #0f5132; border-radius: 4px; padding: 12px 14px; color: #0f1b14; font-family: var(--font-text); }
+  .tcard i { width: 22px; height: 28px; border: 1.6px solid #0f5132; border-radius: 2px; }
+  .tcard b { display: block; font-size: 15px; } .tcard small { font: 400 12px var(--font-mono); color: #46506a; }
+  .pin { margin-top: 32px; display: grid; gap: 12px; }
+  .code--one { min-height: 0 !important; }
+  @media (max-width: 639px) {
+    .hero-facts-mini { margin-top: 14px; gap: 2px; font-size: 12px; }
+    .hero-facts-mini span + span { display: none; }
+    .hero__lead { font-size: 15px; line-height: 1.45; }
+    .pc-cards .pc-card + .pc-card { display: none; }
+    .pc-card { padding: 8px 10px; }
+    .stack > div { min-height: 118px; gap: 10px; font-size: 14px; }
+    .faq__item { padding-block: 14px !important; }
+    .faq__item h3 { font-size: 18px; }
+  }
+  .head-pair { max-width: none; align-items: end; gap: var(--s-4) var(--gutter, 24px); }
+  .head-pair > p { color: var(--p-muted); }
+  .ground-inverse .head-pair > p { color: var(--p-inv-muted); }
+  .flows { display: grid; gap: 12px; margin-bottom: 48px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--p-surface); }
+  .flow.is-on { border-color: var(--blue); box-shadow: 0 20px 50px -30px var(--glow); }
+  .flow__k { font: 500 12px var(--font-mono); color: var(--p-muted); width: 150px; letter-spacing: .04em; text-transform: uppercase; }
+  .flow.is-on .flow__k { color: var(--p-accent); }
+  .chip { font-size: 15px; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; }
+  .chip.muted { color: var(--p-muted); border-style: dashed; }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .arr { color: var(--p-muted); }
+  .bridge { margin-top: 24px; }
+  @media (max-width: 639px) { .flow__k { width: 100%; } .arr { display: none; } .chip { font-size: 13.5px; } }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter, 24px); margin-top: 56px; border-top: 1px solid var(--line); padding-top: 28px; }
+  .sizes dt { font: 500 12px var(--font-mono); color: var(--p-muted); letter-spacing: .06em; text-transform: uppercase; }
+  .sizes dd { margin: 8px 0 0; font: 400 40px/1.1 var(--font-display); letter-spacing: -.03em; }
+  .sizes dd span { display: block; font: 400 14px var(--font-text); color: var(--p-muted); letter-spacing: 0; margin-top: 6px; }
+  @media (max-width: 1279px) { #features .panel { --p-h: 190px; height: 190px !important; } .lay { height: 150px; } .mono-vis { padding: 18px; font-size: 13.5px; } }
+  @media (max-width: 639px) { #features .panel { --p-h: 150px; height: 150px !important; } .lay { height: 120px; } .sizes { grid-template-columns: 1fr; gap: 16px; } .sizes dd { font-size: 28px; } #features .card p { font-size: 14.5px; } }
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #features .group + .grid .panel { display: none; }
+    #features .group + .grid .card { border-top: 1px solid #d3dbf2; padding-top: 20px; }
+    .mo-la__type { font-size: clamp(64px, 11vw, 120px); }
+    .sizes { margin-top: 40px; }
+  }
+  @media (min-width: 900px) {
+    .head-pair, #features .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .head-pair > h2 { grid-column: 1 / span 6; }
+    .head-pair > p { grid-column: 8 / span 5; }
+    #features .span-8 { grid-column: span 8; }
+    #features .span-4 { grid-column: span 4; }
+    #features .wrap > .grid { align-content: start; }
+  }
+  @media (min-width: 640px) and (min-height: 1000px) { .sizes { margin-top: 96px; padding-top: 40px; } .sizes dd { font-size: 56px; } .mo-la__sub { font-size: 20px; } }
+  @media (max-width: 639px) { #features .panel { --p-h: 140px; height: 140px !important; } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>pdffolio</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#reader">Reader</a></div>
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#security">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/adon27/pdffolio">GitHub</a>
+      <a class="btn btn--primary" href="#install">Install pdffolio</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">A PDF reader for <em>any web page</em></h1>
+        <p class="hero__lead">Add one script and a data attribute to your links. PDFs open in a full reader on the same page, with search, print, share links and a flipbook.</p>
+        <p class="hero-facts-mini"><span><b>28 KB</b> gzipped, no framework</span><span><b>Apache-2.0</b> · npm and CDN</span></p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="The pdffolio reader showing a report, a flipbook spread with a share link, and a file fingerprint check">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc" style="left: 4%; top: 5%; width: 74%; height: 60%">
+            <div class="rdr">
+              <div class="rdr__bar"><span class="t">Annual report 2026</span><span class="sp"></span><span>2 / 6</span><span class="ic2 on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg></span></div>
+              <div class="rdr__page"><div class="doc"><h4>Highlights</h4><div class="st"><div>212,480<small>visits</small></div><div>96,300<small>loans</small></div><div>1,140<small>events</small></div></div><div class="bars"><span><em>March</em><i style="width:60%"></i></span><span><em>July</em><i style="width:92%"></i></span><span><em>September</em><i style="width:70%"></i></span></div></div></div>
+            </div>
+          </div>
+          <div class="ly-piece pc pc-cards" style="left: 44%; top: 69%; width: 52%">
+            <div class="pc-card is-on"><i></i><div><b>Annual report 2026</b><small>Report · June 2026</small></div></div>
+            <div class="pc-card"><i></i><div><b>Annual report 2025</b><small>Report · June 2025</small></div></div>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-spread" style="left: 4%; top: 6%; width: 80%; height: 58%"><div class="sp"><div><i class="h"></i><i></i><i></i><i style="width:70%"></i></div><div><i class="h"></i><i></i><i style="width:80%"></i></div></div></div>
+          <div class="ly-piece pc pc-link" style="left: 30%; top: 72%; width: 66%">yoursite.com/reports<b>#read=annual-report-2026&amp;page=4</b></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-sha" style="left: 4%; top: 8%; width: 60%">data-pdffolio-sha256<code>sha256-k3Vq9yN2Lw0pD4c…8RfA=</code><span class="ok">✓ file matches</span><span class="no">✕ changed: refused</span></div>
+          <div class="ly-piece pc pc-layouts" style="left: 36%; top: 58%; width: 60%; height: 38%"><span class="is-on"><i></i><i></i><i></i></span><span><i style="width:50%"></i><i></i><i></i></span><span><i></i><i></i><i style="width:60%"></i></span></div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#install">Install pdffolio</a></div>
+    </div></div>
+  </section>
+
+  <section class="sc" id="reader" data-big-scene="powers-of-ten-pullback" style="--h: 1" aria-labelledby="pb-h">
+    <div class="sc__stage">
+      <div class="pb__ground" aria-hidden="true"></div>
+      <div class="pb__copy">
+        <p class="t-label">The reader</p>
+        <h2 id="pb-h">The full reader, inside your page</h2>
+        <p>Thumbnails, contents, search, zoom and text you can select, opened over your page from an ordinary link. No new tab and no plugin.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="demo/pdffolio-brochure.pdf" data-pdffolio-pdf="demo/pdffolio-brochure.pdf" data-pdffolio-title="pdffolio brochure" data-pdffolio-kick="pdffolio">Read the brochure (PDF)</a><a class="btn btn--secondary" href="demo/pdffolio-brochure.pdf" data-pdffolio-pdf="demo/pdffolio-brochure.pdf" data-pdffolio-title="pdffolio brochure" data-pdffolio-kick="pdffolio" data-pdffolio-flip>Open as a flipbook</a></div>
+      </div>
+      <div class="pb__device"><div class="pb__screen">
+        <div class="rdr" role="img" aria-label="The pdffolio reader showing page 2 of a library's annual report, with page thumbnails on the left">
+          <div class="rdr__bar"><span class="t">Annual report 2026</span><span>Fit width</span><span class="sp"></span><span>2 / 6</span><span class="sp"></span>
+            <span class="ic2"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span>
+            <span class="ic2 on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg></span>
+            <span class="ic2"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h7"/></svg></span>
+            <span class="ic2"><svg viewBox="0 0 16 16"><path d="M5 6V2h6v4M4 12H2V6h12v6h-2M5 9h6v5H5z"/></svg></span>
+            <span>Flipbook</span><span style="color:var(--p-accent)">Download</span></div>
+          <div class="rdr__body">
+            <div class="rdr__thumbs"><div class="rdr__th"><i class="h"></i><i></i><i></i></div><div class="rdr__th on"><i class="h"></i><i></i><i></i><i></i></div><div class="rdr__th"><i class="h"></i><i></i></div><div class="rdr__th"><i class="h"></i><i></i><i></i></div></div>
+            <div class="rdr__page"><div class="doc"><h4>Highlights</h4><div class="st"><div>212,480<small>visits</small></div><div>96,300<small>items borrowed</small></div><div>1,140<small>events held</small></div></div><p>Opening hours rose from 52 to 60 a week in March, with Sunday afternoons added at both branches. Visits grew by 14 percent on the year.</p><div class="bars"><span><em>January</em><i style="width:46%"></i></span><span><em>March</em><i style="width:52%"></i></span><span><em>May</em><i style="width:58%"></i></span><span><em>July</em><i style="width:78%"></i></span><span><em>September</em><i style="width:60%"></i></span></div></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section" id="why" style="--hm: 2" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head grid head-pair"><h2 class="span-6" id="why-h">What makes pdffolio different</h2><p class="span-5 start-8">Most PDF embeds either send visitors to a new tab or drop a frame into the page. pdffolio gives the list and the reader as one piece.</p></div>
+      <div class="flows" aria-label="A usual PDF link compared with a pdffolio link">
+        <div class="flow"><span class="flow__k">A usual PDF link</span><span class="chip">Click the link</span><span class="arr">→</span><span class="chip">New tab opens</span><span class="arr">→</span><span class="chip">The browser's own viewer</span><span class="arr">→</span><span class="chip muted">Visitor leaves your page</span></div>
+        <div class="flow is-on"><span class="flow__k">With pdffolio</span><span class="chip">Click the card</span><span class="arr">→</span><span class="chip">Reader opens over the page</span><span class="arr">→</span><span class="chip">Search, print, share a page</span><span class="arr">→</span><span class="chip on">Close: back where they were</span></div>
+      </div>
+      <div class="grid diff">
+        <div class="span-3 diff__item"><span class="diff__n">01</span><h3>Lists and reader in one</h3><p>The card layouts and the reader ship together, so a page of reports is one script, not two tools.</p></div>
+        <div class="span-3 diff__item"><span class="diff__n">02</span><h3>Works where you can only paste HTML</h3><p>A CMS that allows HTML and nothing else is enough. No plugin, build step or server code.</p></div>
+        <div class="span-3 diff__item"><span class="diff__n">03</span><h3>Checks the file it shows</h3><p>An optional SHA-256 on each link means a changed or swapped file is refused, not shown.</p></div>
+        <div class="span-3 diff__item"><span class="diff__n">04</span><h3>Opens at the right page</h3><p>Share links carry the document and the page, and switch to the right year tab first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 ground-inverse" id="features" style="--hm: 2" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head grid head-pair"><h2 class="span-6" id="features-h">Features for every PDF link</h2><p class="span-5 start-8">Five card layouts, a flipbook, share links and a file check, all set with data attributes on plain HTML.</p></div>
+        <div class="grid">
+          <article class="card card--open span-8">
+            <div class="panel"><div class="lays" data-cycle aria-hidden="true">
+              <div class="lay"><i></i><i></i><i></i><i></i><small>cards</small></div>
+              <div class="lay"><i class="y"></i><i></i><i></i><i class="y"></i><i></i><small>year headings</small></div>
+              <div class="lay"><div class="row"><i class="a"></i><i></i><i></i></div><i></i><i></i><i></i><small>year tabs</small></div>
+              <div class="lay"><i class="acc"></i><i></i><i></i><i class="acc"></i><i class="acc"></i><small>accordion</small></div>
+              <div class="lay"><div class="row pl"><i class="a"></i><i></i><i></i></div><i></i><i></i><i class="more"></i><small>year pills</small></div>
+            </div></div>
+            <h3>Five card layouts</h3>
+            <p>Plain cards, year headings, year tabs, an accordion, or year pills with a View more button. All work with a keyboard and a screen reader.</p>
+          </article>
+          <article class="card card--open span-4">
+            <div class="panel"><div class="flip-vis" aria-hidden="true"><div class="sp"><span><i class="h"></i><i></i><i></i><i></i></span><span><i class="h"></i><i></i><i></i></span></div></div></div>
+            <h3>Flipbook view</h3>
+            <p>Two-page spreads with pages you can drag, and single pages on phones.</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--open span-4">
+          <div class="panel"><div class="mono-vis" aria-hidden="true"><div class="box">data-pdffolio-sha256=<br>"sha256-k3Vq9yN2Lw0pD4c…8RfA="</div><div class="res"><span class="ok">✓ report-2026.pdf: matches, opens</span><span class="no">✕ report-2026.pdf: changed, refused</span></div></div></div>
+          <h3>File fingerprint</h3>
+          <p>Give a link the file's SHA-256 and the reader refuses a file that has changed.</p>
+        </article>
+        <article class="card card--open span-4">
+          <div class="panel"><div class="mono-vis" aria-hidden="true"><div class="url">/reports<b>#read=annual-report-2026&amp;page=4</b></div><div class="land"><span>Tab 2026 – 2027</span><span>→</span><span>Annual report 2026</span><span>→</span><span class="on">Page 4 of 6</span></div></div></div>
+          <h3>Share links to a page</h3>
+          <p>The Share button copies a link that opens the document at the page being read.</p>
+        </article>
+        <article class="card card--open span-4">
+          <div class="panel"><div class="mono-vis" aria-hidden="true"><div class="swatches"><span style="background:#0b1b3a"></span><span style="background:#2f6bff"></span><span style="background:#0f5132"></span><span style="background:#b5462b"></span></div><div class="box">--pdffolio-accent: <b>#0f5132</b>;</div><div class="tcard"><i></i><div><b>Annual report 2026</b><small>Report · June 2026</small></div></div></div></div>
+          <h3>Your colours</h3>
+          <p>Two CSS variables set the ink and the accent, so the cards and reader match your site.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" style="--hm: 2" aria-labelledby="security-h">
+    <div class="wrap">
+      <div class="section-head grid head-pair"><h2 class="span-6" id="security-h">Security and reliability</h2><p class="span-5 start-8">A viewer runs next to everything else on your page, so it does as little as it can with what it is given, and every step has a fallback.</p></div>
+      <div class="grid">
+        <div class="span-6">
+          <p class="t-label trust__h">Security</p>
+          <ul class="rows">
+            <li><span class="rows__name">No HTML from link data</span><span class="rows__value mono-tag">text only</span><p>Titles and addresses are set as text, never parsed as HTML, and nothing runs through eval.</p></li>
+            <li><span class="rows__name">https documents only</span><span class="rows__value mono-tag">https</span><p>Other schemes are ignored. Plain http works only when the page and the file are both on localhost.</p></li>
+            <li><span class="rows__name">pdf.js pinned with SRI</span><span class="rows__value mono-tag">sha512</span><p>One exact pdf.js build is loaded and checked against its hash; a file that differs is not run.</p></li>
+            <li><span class="rows__name">File fingerprints</span><span class="rows__value mono-tag">sha256</span><p>A link with a SHA-256 opens only the file it was published with.</p></li>
+          </ul>
+        </div>
+        <div class="span-6">
+          <p class="t-label trust__h">Reliability</p>
+          <ul class="rows">
+            <li><span class="rows__name">The script doesn't load</span><span class="rows__value mono-tag">href</span><p>Every card stays a normal link, so the PDF opens the way it always did.</p></li>
+            <li><span class="rows__name">Another server blocks reading</span><span class="rows__value mono-tag">embed</span><p>The reader embeds the file and shows Download and Open buttons.</p></li>
+            <li><span class="rows__name">An app can't reach the viewer</span><span class="rows__value mono-tag">new tab</span><p>The bridge opens the file in a new tab instead of failing.</p></li>
+            <li><span class="rows__name">Tested on every change</span><span class="rows__value mono-tag">88 checks</span><p>Unit tests and 88 browser checks run on GitHub for every push and pull request.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" style="--hm: 2" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="section-head grid head-pair"><h2 class="span-6" id="install-h">Install in three steps</h2><p class="span-5 start-8">From a CDN on any HTML page or CMS, or from npm in an app built with React, Vue, Svelte or plain JavaScript.</p></div>
+      <div class="grid steps">
+        <div class="step span-4">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="n">01 · Add the files</span>
+            <span class="seg" role="tablist" aria-label="Install from"><button type="button" role="tab" aria-selected="true" data-src="cdn">CDN</button><button type="button" role="tab" aria-selected="false" data-src="npm">npm</button></span></div>
+<pre class="code" data-panel="cdn"><button class="copy" type="button">Copy</button><code><span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span>
+  <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> <span class="a">defer</span>
+  <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+<pre class="code" data-panel="npm" hidden><button class="copy" type="button">Copy</button><code><span class="c"># in your project</span>
+npm install pdffolio
+
+<span class="c">// in your app's entry file</span>
+<span class="t">import</span> <span class="s">'pdffolio'</span>
+<span class="t">import</span> <span class="s">'pdffolio/viewer.css'</span></code></pre>
+        </div>
+        <div class="step span-4">
+          <span class="n">02 · Mark your links</span>
+<pre class="code"><button class="copy" type="button">Copy</button><code><span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"/files/report.pdf"</span>
+   <span class="a">data-pdffolio-pdf</span>=<span class="s">"/files/report.pdf"</span>
+   <span class="a">data-pdffolio-title</span>=<span class="s">"Annual report"</span><span class="t">&gt;</span>
+  Annual report
+<span class="t">&lt;/a&gt;</span></code></pre>
+        </div>
+        <div class="step span-4">
+          <span class="n">03 · Match your colours</span>
+<pre class="code"><button class="copy" type="button">Copy</button><code><span class="t">:root</span> {
+  <span class="a">--pdffolio-ink</span>: <span class="s">#0b1b3a</span>;
+  <span class="a">--pdffolio-accent</span>: <span class="s">#2f6bff</span>;
+}</code></pre>
+        </div>
+      </div>
+      <div class="pin">
+        <span class="n">Pin an exact version</span>
+<pre class="code code--one"><button class="copy" type="button">Copy</button><code><span class="t">&lt;script</span> <span class="a">defer</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1.1.1/dist/viewer.js"</span>
+        <span class="a">integrity</span>=<span class="s">"sha384-DOSz01Nsif1Lqo9hbDx2iYLEgm7C/49r8DD3C96BfP9iTZeAJtzw7wWnU/haQ7up"</span> <span class="a">crossorigin</span>=<span class="s">"anonymous"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="size" data-moment="letters-assemble" aria-label="Size">
+    <div class="wrap">
+      <h2 class="mo-la__type">28 KB, no framework</h2>
+      <p class="mo-la__sub">That is the whole viewer, gzipped. pdf.js loads from a pinned version only when someone opens a document.</p>
+      <dl class="sizes">
+        <div><dt>viewer.js</dt><dd>28 KB <span>gzipped</span></dd></div>
+        <div><dt>viewer.css</dt><dd>10 KB <span>gzipped</span></dd></div>
+        <div><dt>pdf.js</dt><dd>6.5.438 <span>pinned, on demand</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="section-head grid head-pair"><h2 class="span-6" id="stack-h">Works with your stack</h2><p class="span-5 start-8">Plain HTML and any CMS need no build step. Apps load the viewer on demand through <code>pdffolio/bridge</code>.</p></div>
+      <div class="stack">
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-tall" src="assets/icons/html-5.svg" alt="" loading="lazy" width="28" height="40"></span>HTML and CMS</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/react.svg" alt="" loading="lazy" width="40" height="36"></span>React</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/vue.svg" alt="" loading="lazy" width="40" height="35"></span>Vue</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/svelte.svg" alt="" loading="lazy" width="33" height="40"></span>Svelte</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/preact.svg" alt="" loading="lazy" width="35" height="40"></span>Preact</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/wordpress.svg" alt="" loading="lazy" width="40" height="40"></span>WordPress</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/npm.svg" alt="" loading="lazy" width="40" height="40"></span>npm</div>
+        <div><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/github.svg" alt="" loading="lazy" width="40" height="39"></span>GitHub</div>
+      </div>
+      <pre class="code code--one bridge"><button class="copy" type="button">Copy</button><code><span class="c">// React, Vue, Svelte or any bundled app: load the viewer on first use</span>
+<span class="t">import</span> { setViewerBase, warmOnIntent, openShared } <span class="t">from</span> <span class="s">'pdffolio/bridge'</span>
+
+setViewerBase(<span class="s">'https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist'</span>)
+warmOnIntent()
+openShared({ pdf: <span class="s">'/files/report.pdf'</span>, title: <span class="s">'Annual report'</span> })</code></pre>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h">Common questions</h2></div>
+      <div class="faq">
+        <div class="faq__item"><h3>Does it work with PDFs on another domain?</h3><p>Yes, when that server sends Access-Control-Allow-Origin. If it doesn't, the reader embeds the file and shows Download and Open buttons.</p></div>
+        <div class="faq__item"><h3>Can I host everything myself?</h3><p>Yes. Copy viewer.js and viewer.css to your server, and run npm run pdfjs-assets to host pdf.js's fonts and maps too.</p></div>
+        <div class="faq__item"><h3>Does it work in React, Vue or Svelte?</h3><p>Yes. Import pdffolio once, or use pdffolio/bridge to load the viewer only when a link is about to be used.</p></div>
+        <div class="faq__item"><h3>How do I make a fingerprint?</h3><p>Run openssl dgst -sha256 -binary file.pdf | base64 and put sha256- in front of the result.</p></div>
+        <div class="faq__item"><h3>What does it cost?</h3><p>Nothing. pdffolio is open source under the Apache License 2.0, for personal and commercial use.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Install pdffolio today</h2><p class="t-lead">One command, or two lines of HTML.</p></div>
+        <div class="btn-row"><span class="cmd"><span><b>$</b> npm install pdffolio</span><button class="copy" type="button" data-copy="npm install pdffolio">Copy</button></span><a class="btn btn--primary" href="#install">Install pdffolio</a></div>
+      </div>
+      <p class="close__word" aria-hidden="true">pdf<span>folio</span></p>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 Adon Dominic · Apache-2.0 · Built on PDF.js by Mozilla</span>
+      <span><a href="https://github.com/adon27/pdffolio">GitHub</a> · <a href="https://www.npmjs.com/package/pdffolio">npm</a> · <a href="https://github.com/adon27/pdffolio/blob/main/CHANGELOG.md">Changelog</a> · <a href="demo/">Demo</a></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/scenes/scenes.js"></script>
+<script type="module" src="assets/site.js"></script>
+<script src="dist/viewer.js" defer></script>
+</body>
+</html>

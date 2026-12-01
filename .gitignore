@@ -2,3 +2,4 @@ node_modules/
 pdfjs/
 *.log
 .DS_Store
+_site/

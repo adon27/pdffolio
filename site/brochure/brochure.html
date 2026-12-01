@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pdffolio: a PDF reader for any web page</title>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10.5pt/1.55 "Funnel Sans", system-ui, sans-serif; color: #f2f5ff; background: #05070c; }
+.pg { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 22mm 20mm 20mm; page-break-after: always; background: #05070c; }
+.pg:last-child { page-break-after: auto; }
+.pg.light { background: #eef2ff; color: #05070c; }
+.glow { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 0%, rgba(47,107,255,.32), transparent 70%); }
+.glow.b { background: radial-gradient(60% 40% at 80% 100%, rgba(47,107,255,.3), transparent 70%), radial-gradient(50% 35% at 10% 0%, rgba(63,208,255,.14), transparent 70%); }
+.in { position: relative; height: 100%; display: flex; flex-direction: column; }
+h1, h2, h3 { font-family: "Funnel Display", system-ui, sans-serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.04; }
+h1 { font-size: 54pt; letter-spacing: -.045em; }
+h1 em, h2 em { font-style: normal; color: #6e9bff; }
+.light h2 em { color: #1f56f0; }
+h2 { font-size: 30pt; margin-bottom: 8mm; max-width: 150mm; }
+h3 { font-size: 13pt; letter-spacing: -.01em; margin-bottom: 2mm; }
+.label { font: 500 8pt "DM Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: #6e9bff; margin-bottom: 5mm; }
+.light .label { color: #1f56f0; }
+.lead { font-size: 13pt; line-height: 1.5; color: #a9b2c7; max-width: 140mm; }
+.light .lead, .light p.m { color: #46506a; }
+p.m { color: #a9b2c7; }
+.mono { font-family: "DM Mono", monospace; }
+.logo { display: flex; align-items: center; gap: 3mm; font: 500 15pt "Funnel Display"; letter-spacing: -.02em; }
+.logo i { width: 5mm; height: 6.2mm; border: 1.6px solid currentColor; border-radius: .6mm; position: relative; display: block; }
+.logo i::after { content: ""; position: absolute; right: -1.6px; top: -1.6px; width: 2.2mm; height: 2.2mm; background: #2f6bff; clip-path: polygon(0 0, 100% 100%, 100% 0); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font: 400 8pt "DM Mono", monospace; color: #6b7590; }
+.light .foot { color: #6b7590; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.card { border: 1px solid #1d2740; border-radius: 2mm; padding: 6mm; background: #0b101b; }
+.light .card { background: #fff; border-color: #d3dbf2; }
+.card p { font-size: 9.5pt; color: #a9b2c7; }
+.light .card p { color: #46506a; }
+.stat { font: 500 30pt/1 "Funnel Display"; letter-spacing: -.04em; color: #f2f5ff; }
+.stat small { display: block; font: 400 8.5pt "DM Mono", monospace; letter-spacing: .02em; color: #8c96ad; margin-top: 2mm; }
+.code { font: 400 8.6pt/1.75 "DM Mono", monospace; background: #03050a; border: 1px solid #1d2740; border-radius: 1.5mm; padding: 5mm; color: #c8d3ee; white-space: pre; }
+.code .t { color: #7aa2ff; } .code .a { color: #7fd8ff; } .code .s { color: #9be7b9; } .code .c { color: #5c6680; }
+.reader { border: 1px solid #22304f; border-radius: 2.5mm; overflow: hidden; background: #0d1322; box-shadow: 0 10mm 25mm -10mm rgba(47,107,255,.45); }
+.reader .bar { display: flex; gap: 2.4mm; white-space: nowrap; font-size: 7pt !important; align-items: center; padding: 3mm 4mm; border-bottom: 1px solid #1b2438; font: 500 8pt "DM Mono", monospace; color: #8c96ad; }
+.reader .bar b { color: #f2f5ff; font: 500 9pt "Funnel Sans"; }
+.reader .bar .sp { flex: 1; }
+.reader .bar .on { background: #2f6bff; color: #fff; padding: 1mm 2mm; border-radius: 1mm; }
+.reader .body { display: grid; grid-template-columns: 22mm 1fr; height: 96mm; }
+.reader .th { border-right: 1px solid #1b2438; padding: 3mm; display: grid; align-content: start; gap: 3mm; background: #0a0f1a; }
+.reader .th span { aspect-ratio: .72; background: #f7f8fb; border-radius: .5mm; border: 1.5px solid transparent; }
+.reader .th span.on { border-color: #2f6bff; }
+.reader .pgv { background: #141b2c; padding: 6mm; display: flex; justify-content: center; }
+.reader .doc { background: #fbfcff; width: 92mm; padding: 7mm; color: #162033; border-radius: .5mm; }
+.reader .doc h4 { font: 700 12pt system-ui; color: #0f3b5f; border-bottom: 1.5px solid #d9a441; padding-bottom: 1.5mm; margin-bottom: 4mm; }
+.reader .doc i { display: block; height: 1.6mm; background: #d0d7e6; border-radius: 1mm; margin-bottom: 2mm; }
+.reader .doc i.b { height: 3mm; background: #0f3b5f; }
+.lay { border: 1px solid #d3dbf2; border-radius: 1.5mm; padding: 3mm; display: grid; align-content: start; gap: 2mm; background: #fff; height: 46mm; }
+.lay.on { border-color: #1f56f0; box-shadow: 0 0 0 1mm rgba(31,86,240,.14); }
+.lay i { display: block; height: 6mm; border-radius: 1mm; border: 1px solid #d3dbf2; }
+.lay i.y { height: 2.4mm; width: 50%; background: #c7d3f4; border: 0; }
+.lay i.acc { background: #e6ecfb; }
+.lay .row { display: flex; gap: 1.2mm; } .lay .row i { flex: 1; height: 3.4mm; } .lay .row i.a { background: #1f56f0; border-color: #1f56f0; }
+.lay .pl i { border-radius: 3mm; flex: 0 0 30%; }
+.lay i.more { height: 4mm; width: 60%; justify-self: center; border-color: #1f56f0; }
+.lay small { font: 500 7.5pt "DM Mono", monospace; color: #46506a; align-self: end; }
+.list { display: grid; gap: 4.5mm; }
+.list > div { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; }
+.list b.n { font: 500 9pt "DM Mono", monospace; color: #6e9bff; padding-top: .8mm; }
+.light .list b.n { color: #1f56f0; }
+.list h3 { font-size: 11.5pt; margin-bottom: 1mm; }
+.list p { font-size: 9.5pt; color: #a9b2c7; }
+.light .list p { color: #46506a; }
+.spread { display: flex; justify-content: center; margin: 10mm 0; }
+.spread div { width: 62mm; height: 84mm; background: #fbfcff; padding: 7mm; box-shadow: 0 12mm 24mm -10mm #000; }
+.spread div + div { background: linear-gradient(90deg, #dfe5f3, #fbfcff 22%); transform: perspective(900px) rotateY(-14deg); transform-origin: left; }
+.spread i { display: block; height: 1.6mm; background: #d0d7e6; border-radius: 1mm; margin-bottom: 2.2mm; }
+.spread i.h { height: 3.2mm; width: 55%; background: #0f3b5f; margin-bottom: 4mm; }
+.url { font: 400 9pt "DM Mono", monospace; border: 1px solid #1d2740; background: #0b101b; border-radius: 1.5mm; padding: 4mm 5mm; color: #8c96ad; }
+.url b { color: #6e9bff; font-weight: 400; }
+.chk { display: inline-block; font: 500 8.5pt "DM Mono", monospace; padding: 1.6mm 3mm; border-radius: 1mm; margin: 0 2mm 2mm 0; }
+.chk.ok { color: #6cf0b0; border: 1px solid #1f5b45; }
+.chk.no { color: #ff9a9a; border: 1px solid #5b2730; }
+.big { font: 500 92pt/.86 "Funnel Display"; letter-spacing: -.06em; color: #f2f5ff; }
+.big span { color: #2f6bff; }
+</style>
+</head>
+<body>
+
+<section class="pg">
+  <div class="glow"></div>
+  <div class="in">
+    <div class="logo"><i></i>pdffolio</div>
+    <div style="margin-top:58mm">
+      <p class="label">Open source · Apache-2.0</p>
+      <h1>A PDF reader for <em>any web page</em></h1>
+      <p class="lead" style="margin-top:8mm">Add one script and a data attribute to your links. PDFs open in a full reader on the same page, with search, print, share links and a flipbook.</p>
+    </div>
+    <div class="grid3" style="margin-top:24mm">
+      <div><div class="stat">28 KB<small>viewer, gzipped</small></div></div>
+      <div><div class="stat">0<small>frameworks needed</small></div></div>
+      <div><div class="stat">88<small>browser checks per push</small></div></div>
+    </div>
+    <div class="foot"><span>github.com/adon27/pdffolio</span><span>This brochure is open in pdffolio</span></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="glow b"></div>
+  <div class="in">
+    <p class="label">01 · The reader</p>
+    <h2>The full reader, <em>inside your page</em></h2>
+    <p class="lead">An ordinary link opens the document in a reader over the page. Visitors keep their place, and nothing opens in a new tab.</p>
+    <div class="reader" style="margin-top:12mm">
+      <div class="bar"><b>Annual report 2026</b><span>Fit width</span><span class="sp"></span><span>2 / 6</span><span class="sp"></span><span>Search</span><span class="on">Pages</span><span>Contents</span><span>Print</span><span>Flipbook</span><span style="color:#6e9bff">Download</span></div>
+      <div class="body"><div class="th"><span></span><span class="on"></span><span></span><span></span></div><div class="pgv"><div class="doc"><h4>Highlights</h4><i class="b" style="width:40%"></i><i></i><i></i><i style="width:70%"></i><i class="b" style="width:85%"></i><i class="b" style="width:62%"></i><i class="b" style="width:74%"></i></div></div></div>
+    </div>
+    <div class="grid3" style="margin-top:12mm">
+      <div><h3>Find and read</h3><p class="m">Search, thumbnails, a contents panel, zoom and fit, selectable text and working links.</p></div>
+      <div><h3>Keep and share</h3><p class="m">Print, download, full screen, and a share link that opens at the page being read.</p></div>
+      <div><h3>Works everywhere</h3><p class="m">Desktop and phone, keyboard and screen reader, and reduced motion.</p></div>
+    </div>
+    <div class="foot"><span>pdffolio</span><span>2</span></div>
+  </div>
+</section>
+
+<section class="pg light">
+  <div class="in">
+    <p class="label">02 · Card layouts</p>
+    <h2>Five layouts for <em>your PDF lists</em></h2>
+    <p class="lead">Reports, minutes, catalogues and handbooks, grouped by year. Pick a layout with a class name; the script adds the behaviour.</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3.5mm;margin-top:12mm">
+      <div class="lay"><i></i><i></i><i></i><i></i><small>Cards</small></div>
+      <div class="lay"><i class="y"></i><i></i><i></i><i class="y"></i><i></i><small>Year headings</small></div>
+      <div class="lay on"><div class="row"><i class="a"></i><i></i><i></i></div><i></i><i></i><i></i><small>Year tabs</small></div>
+      <div class="lay"><i class="acc"></i><i></i><i></i><i class="acc"></i><i class="acc"></i><small>Accordion</small></div>
+      <div class="lay"><div class="row pl"><i class="a"></i><i></i><i></i></div><i></i><i></i><i class="more"></i><small>Year pills</small></div>
+    </div>
+    <div class="list" style="margin-top:14mm">
+      <div><b class="n">01</b><div><h3>Plain HTML, no build step</h3><p>Each layout is ordinary markup with pdffolio classes, so it works in any CMS that lets you paste HTML.</p></div></div>
+      <div><b class="n">02</b><div><h3>Keyboard and screen reader ready</h3><p>Tabs follow the ARIA tab pattern with arrow keys, Home and End. The accordion uses real buttons with aria-expanded.</p></div></div>
+      <div><b class="n">03</b><div><h3>Long lists stay short</h3><p>Year pills show a set number of cards and a View more button, or scroll inside the list.</p></div></div>
+    </div>
+    <div class="foot"><span>pdffolio</span><span>3</span></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="glow"></div>
+  <div class="in">
+    <p class="label">03 · Flipbook and share links</p>
+    <h2>Turn pages, <em>share the page</em></h2>
+    <p class="lead">Switch any document to a flipbook with two-page spreads and pages you can drag. On a phone it shows one page at a time.</p>
+    <div class="spread"><div><i class="h"></i><i></i><i></i><i style="width:70%"></i><i></i><i style="width:82%"></i></div><div><i class="h"></i><i></i><i style="width:76%"></i><i></i><i></i></div></div>
+    <h3>Share links open the right page</h3>
+    <p class="m" style="max-width:140mm;margin-bottom:5mm">The Share button copies the page address with the document and page number. Opening it switches to the right year tab and opens the reader at that page.</p>
+    <div class="url">yoursite.com/reports<b>#read=annual-report-2026&amp;page=4</b></div>
+    <div class="foot"><span>pdffolio</span><span>4</span></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="glow b"></div>
+  <div class="in">
+    <p class="label">04 · Security</p>
+    <h2>Safe to drop into <em>any page</em></h2>
+    <p class="lead">A PDF viewer runs on your page next to everything else, so it is built to do as little as it can with what it is given.</p>
+    <div class="list" style="margin-top:12mm">
+      <div><b class="n">01</b><div><h3>No HTML from link data</h3><p>Titles and addresses from your links are set as text, never parsed as HTML, and no code runs through eval.</p></div></div>
+      <div><b class="n">02</b><div><h3>https documents only</h3><p>Links to other schemes are ignored. Plain http is allowed only when both the page and the file are on localhost.</p></div></div>
+      <div><b class="n">03</b><div><h3>pdf.js pinned with SRI</h3><p>The reader loads one exact pdf.js build, checked against its published hash. A file that does not match is not run.</p></div></div>
+      <div><b class="n">04</b><div><h3>File fingerprints</h3><p>Give a link the SHA-256 of its file and the reader refuses a file that has changed since you published the link.</p></div></div>
+      <div><b class="n">05</b><div><h3>Share links stay on the page</h3><p>A share link can only open a document that is already linked on the page, never an address typed into the URL.</p></div></div>
+    </div>
+    <div style="margin-top:8mm"><span class="chk ok">✓ file matches: opens</span><span class="chk no">✕ file changed: refused</span></div>
+    <div class="foot"><span>pdffolio</span><span>5</span></div>
+  </div>
+</section>
+
+<section class="pg light">
+  <div class="in">
+    <p class="label">05 · Reliability</p>
+    <h2>It still works when <em>something fails</em></h2>
+    <p class="lead">Every link stays a normal link, and each step has a fallback, so visitors always reach the document.</p>
+    <div class="grid2" style="margin-top:12mm">
+      <div class="card"><h3>The script doesn't load</h3><p>Links keep their href, so the PDF opens the way it always did.</p></div>
+      <div class="card"><h3>The server blocks reading</h3><p>When another site doesn't allow it, the reader embeds the file and shows Download and Open buttons.</p></div>
+      <div class="card"><h3>The app can't reach the viewer</h3><p>The bridge for React, Vue and other apps opens the file in a new tab instead.</p></div>
+      <div class="card"><h3>pdf.js waits until it's needed</h3><p>Nothing loads from outside until someone opens a document, so pages stay as fast as before.</p></div>
+    </div>
+    <div class="grid3" style="margin-top:14mm">
+      <div><div class="stat" style="color:#05070c">88<small style="color:#46506a">browser checks on every push</small></div></div>
+      <div><div class="stat" style="color:#05070c">1<small style="color:#46506a">pinned pdf.js version</small></div></div>
+      <div><div class="stat" style="color:#05070c">0<small style="color:#46506a">npm dependencies</small></div></div>
+    </div>
+    <div class="foot"><span>pdffolio</span><span>6</span></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="glow"></div>
+  <div class="in">
+    <p class="label">06 · Install</p>
+    <h2>Install in <em>three steps</em></h2>
+    <div class="list" style="margin-top:6mm">
+      <div><b class="n">01</b><div><h3>Add the files</h3><div class="code" style="margin-top:3mm"><span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> <span class="a">defer</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.js"</span><span class="t">&gt;&lt;/script&gt;</span></div></div></div>
+      <div><b class="n">02</b><div><h3>Mark your links</h3><div class="code" style="margin-top:3mm"><span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"/files/report.pdf"</span> <span class="a">data-pdffolio-pdf</span>=<span class="s">"/files/report.pdf"</span>
+   <span class="a">data-pdffolio-title</span>=<span class="s">"Annual report"</span><span class="t">&gt;</span>Annual report<span class="t">&lt;/a&gt;</span></div></div></div>
+      <div><b class="n">03</b><div><h3>Or install from npm</h3><div class="code" style="margin-top:3mm">npm install pdffolio
+
+<span class="t">import</span> <span class="s">'pdffolio'</span>
+<span class="t">import</span> <span class="s">'pdffolio/viewer.css'</span></div></div></div>
+    </div>
+    <div style="margin-top:auto">
+      <div class="big">pdf<span>folio</span></div>
+      <div class="foot" style="margin-top:8mm"><span>© 2026 Adon Dominic · Apache-2.0 · Built on PDF.js by Mozilla</span><span>github.com/adon27/pdffolio</span></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
