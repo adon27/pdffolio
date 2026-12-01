@@ -32,7 +32,7 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "qa:viewer": "node qa/viewer.mjs",
     "pdfjs-assets": "node tools/pdfjs-assets.mjs"
   },
