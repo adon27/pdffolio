@@ -1,0 +1,90 @@
+/* Cards that open the viewer: a row list (pdffolio-yl) and a single card (pdffolio-syl). */
+.pdffolio-syl{--pdffolio-syl-navy:var(--pdffolio-ink,#083A6A);--pdffolio-syl-gold:var(--pdffolio-accent,#C27700);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin:0;padding:clamp(1rem,2.4vw,1.6rem);border:1px solid #D3E2F2;border-left:4px solid var(--pdffolio-syl-gold);border-radius:14px;background:#FFFFFF;box-shadow:0 10px 28px rgba(8,58,106,.08)}
+.pdffolio-syl-ico{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:12px;background:#EAF2FB;color:var(--pdffolio-syl-navy)}
+.pdffolio-syl-ico .pdffolio-i{width:1.5rem;height:1.5rem}
+.pdffolio-syl-txt{flex:1 1 16rem;min-width:0}
+.pdffolio-syl-title{margin:0;font-size:1.1rem;font-weight:700;color:var(--pdffolio-syl-navy);line-height:1.3}
+.pdffolio-syl-sub{display:block;margin-top:.2rem;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:#4A6580}
+.pdffolio-syl-acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.pdffolio-syl-btn,.pdffolio-syl-btn:hover{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.15rem;border-radius:980px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.pdffolio-syl-btn-main,.pdffolio-syl-btn-main:hover{background:var(--pdffolio-syl-navy);color:#FFFFFF;border:1px solid var(--pdffolio-syl-navy)}
+.pdffolio-syl-btn-alt,.pdffolio-syl-btn-alt:hover{background:#FFFFFF;color:var(--pdffolio-syl-navy);border:1px solid #B9CFE6}
+.pdffolio-syl-btn:focus-visible{outline:3px solid var(--pdffolio-syl-gold);outline-offset:2px}
+.pdffolio-syl-btn .pdffolio-i{width:1.05rem;height:1.05rem}
+.pdffolio-yl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;margin:0;padding:0}
+.pdffolio-yl a.pdffolio-yl-row,.pdffolio-yl a.pdffolio-yl-row:visited{position:relative;display:flex;align-items:center;gap:1rem;min-height:4.6rem;padding:1rem 1.15rem;background:#FFFFFF;border:1px solid #E1EAF4;border-radius:16px;box-shadow:0 1px 2px rgba(8,58,106,.06),0 10px 26px -14px rgba(8,58,106,.25);color:var(--pdffolio-ink,#083A6A);text-decoration:none;text-transform:none;letter-spacing:normal;cursor:pointer;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+.pdffolio-yl a.pdffolio-yl-row:hover{transform:translateY(-2px);border-color:var(--pdffolio-accent,#C27700);box-shadow:0 2px 4px rgba(8,58,106,.08),0 18px 34px -14px rgba(8,58,106,.35);color:var(--pdffolio-ink,#083A6A);text-decoration:none}
+.pdffolio-yl a.pdffolio-yl-row:focus-visible{outline:3px solid var(--pdffolio-accent,#C27700);outline-offset:3px}
+.pdffolio-yl a.pdffolio-yl-row:active{transform:translateY(0)}
+.pdffolio-yl-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;border-radius:12px;background:#EAF2FB;color:var(--pdffolio-ink,#083A6A);transition:background .25s ease,color .25s ease}
+.pdffolio-yl-ic .pdffolio-i{width:1.4rem;height:1.4rem}
+.pdffolio-yl a.pdffolio-yl-row:hover .pdffolio-yl-ic{background:#FFF3DC;color:#8A5400}
+.pdffolio-yl-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;text-transform:none;letter-spacing:normal}
+.pdffolio-yl-y{font-size:1.25rem;font-weight:700;line-height:1.25;color:var(--pdffolio-ink,#083A6A);overflow-wrap:anywhere}
+.pdffolio-yl-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1.5px solid #B9CFE6;background:#FFFFFF;color:var(--pdffolio-ink,#083A6A);transition:background .25s ease,border-color .25s ease,color .25s ease}
+.pdffolio-yl-go .pdffolio-i{width:1.15rem;height:1.15rem;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.pdffolio-yl a.pdffolio-yl-row:hover .pdffolio-yl-go{background:var(--pdffolio-accent,#C27700);border-color:var(--pdffolio-accent,#C27700);color:#FFFFFF}
+.pdffolio-yl a.pdffolio-yl-row:hover .pdffolio-yl-go .pdffolio-i{transform:translateX(3px)}
+@media (max-width:700px){.pdffolio-yl{grid-template-columns:minmax(0,1fr)}.pdffolio-yl a.pdffolio-yl-row{min-height:4.4rem}}
+@media (prefers-reduced-motion:reduce){.pdffolio-yl a.pdffolio-yl-row,.pdffolio-yl-ic,.pdffolio-yl-go,.pdffolio-yl-go .pdffolio-i{transition:none}.pdffolio-yl a.pdffolio-yl-row:hover{transform:none}.pdffolio-yl a.pdffolio-yl-row:hover .pdffolio-yl-go .pdffolio-i{transform:none}}
+.pdffolio-i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:1.2rem;height:1.2rem}
+/* Year groups: a button per group that opens the documents under it. */
+.pdffolio-grps{display:flex;flex-direction:column;gap:1rem;margin:0;padding:0}
+.pdffolio-grp{margin:0;padding:0;border:1px solid #D3E2F2;border-radius:16px;background:#FFFFFF;box-shadow:0 1px 3px rgba(8,58,106,.08);overflow:hidden}
+.pdffolio-grps .pdffolio-grp-h,.pdffolio-grp-h{margin:0;padding:0;border:0;font-family:inherit;font-size:inherit;font-weight:inherit;font-style:inherit;line-height:inherit;letter-spacing:normal;text-transform:none;color:inherit;text-align:left}
+.pdffolio-grp-t,.pdffolio-grp-n{font-family:inherit;font-style:normal;font-variant:normal}
+.pdffolio-grp-b,.pdffolio-grp-b:hover,.pdffolio-grp-b:focus{display:flex;align-items:center;gap:1rem;width:100%;margin:0;padding:1rem 1.2rem;min-height:4.4rem;background:#FFFFFF;border:0;border-radius:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--pdffolio-ink,#083A6A);box-shadow:none}
+.pdffolio-grp-b:hover{background:#F4F9FE}
+.pdffolio-grp-b:focus-visible{outline:3px solid var(--pdffolio-accent,#C27700);outline-offset:-3px}
+.pdffolio-grp-t{flex:1 1 auto;min-width:0;font-size:1.25rem;font-weight:700;line-height:1.25;color:var(--pdffolio-ink,#083A6A)}
+.pdffolio-grp-n{flex:0 0 auto;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#4A6A8A}
+.pdffolio-grp-c{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #B9CFE6;color:var(--pdffolio-ink,#083A6A);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s ease}
+.pdffolio-grp-c .pdffolio-i{width:1.15rem;height:1.15rem}
+.pdffolio-grp-b[aria-expanded="true"] .pdffolio-grp-c{transform:rotate(180deg);background:#EAF2FB}
+.pdffolio-grp-p{padding:0 1.2rem 1.2rem}
+.pdffolio-grp-p[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.pdffolio-grp-c{transition:none}}
+
+/* Year tabs and a list of documents (the "Quality initiatives" look): pills for the years, rows with a type tag, title, date and a button. */
+.pdffolio-ls{--pn:#0C4D8B;--pd:var(--pdffolio-ink,#083A6A);--pg:#D98600;--pm:#EDF3F9;font:1rem/1.6 "DM Sans","Heebo",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#000;position:relative;z-index:1}
+.pdffolio-ls *,.pdffolio-ls *::before,.pdffolio-ls *::after{box-sizing:border-box}
+.pdffolio-ls :focus-visible{outline:3px solid var(--pg);outline-offset:3px}
+.pdffolio-ls ul,.pdffolio-ls li,.pdffolio-ls h3,.pdffolio-ls p{margin:0;padding:0;list-style:none}
+.pdffolio-ls .pdffolio-tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.25rem}
+.pdffolio-ls button.pdffolio-tab{border:0;border-radius:980px;padding:.6rem 1.4rem;background:var(--pm);color:var(--pd);font:inherit;font-weight:600;line-height:1.4;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none;transition:background-color .3s,color .3s}
+.pdffolio-ls button.pdffolio-tab:hover{background:#D5E4F3}
+.pdffolio-ls button.pdffolio-tab[aria-selected=true]{background:var(--pn);color:#fff}
+.pdffolio-ls .pdffolio-panel[hidden]{display:none}
+.pdffolio-ls li.pdffolio-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;gap:1.25rem;align-items:center;padding:1.25rem 0;border-top:1px solid #C8DCF5;position:relative}
+.pdffolio-ls li.pdffolio-row:first-child{border-top:0}
+.pdffolio-ls li.pdffolio-row:not(:first-child)::before{content:"";position:absolute;top:-1px;left:0;width:3.5rem;height:3px;background:var(--pg)}
+.pdffolio-ls .pdffolio-type{justify-self:start;padding:.3rem .9rem;border-radius:980px;background:var(--pm);color:var(--pn);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.pdffolio-ls h3.pdffolio-title{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:500;font-style:normal;font-variant:normal;line-height:1.3;letter-spacing:normal;text-transform:none;color:var(--pd);margin:0 0 .2rem}
+.pdffolio-ls p.pdffolio-date{font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5600;margin:0}
+.pdffolio-ls a.pdffolio-btn,.pdffolio-ls a.pdffolio-btn:visited{display:inline-block;padding:.65rem 1.3rem;border-radius:980px;background:var(--pn);color:#fff;font-size:.95rem;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap;transition:background-color .3s,color .3s}
+.pdffolio-ls a.pdffolio-btn:hover{background:var(--pg);color:#000}
+@media (max-width:640px){.pdffolio-ls li.pdffolio-row{grid-template-columns:minmax(0,1fr);gap:.5rem}.pdffolio-ls h3.pdffolio-title{font-size:1.1rem}.pdffolio-ls a.pdffolio-btn{justify-self:start;margin-top:.25rem}}
+@media (prefers-reduced-motion:reduce){.pdffolio-ls button.pdffolio-tab,.pdffolio-ls a.pdffolio-btn{transition:none}}
+/* when a row has no tag it shows a document icon, and a single year is a heading instead of a lone tab */
+.pdffolio-ls .pdffolio-ico{justify-self:start;display:inline-flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;border-radius:12px;background:var(--pm);color:var(--pn)}
+.pdffolio-ls .pdffolio-ico .pdffolio-i{width:1.4rem;height:1.4rem}
+.pdffolio-ls h3.pdffolio-year{position:relative;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.6rem;font-weight:600;font-style:normal;font-variant:normal;line-height:1.2;letter-spacing:normal;text-transform:none;color:var(--pd);margin:0 0 .5rem;padding-top:.9rem}
+.pdffolio-ls h3.pdffolio-year::before{content:"";position:absolute;top:0;left:0;width:3.5rem;height:3px;background:var(--pg)}
+/* cards look: white cards, a heading per year; the optional tag and date sit under the title */
+.pdffolio-yl-m{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:.3rem}
+.pdffolio-yl-tag{padding:.15rem .65rem;border-radius:980px;background:#EDF3F9;color:#0C4D8B;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.pdffolio-yl-date{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5600;line-height:1.4}
+.pdffolio-ls h3.pdffolio-year ~ .pdffolio-yl,.pdffolio-ls .pdffolio-yl + h3.pdffolio-year{margin-top:0}
+.pdffolio-ls h3.pdffolio-year{margin-top:1.75rem}
+.pdffolio-ls > h3.pdffolio-year:first-child{margin-top:0}
+
+/* pills look: year pills that open to show white cards; View more or a scrolling list when a year has many */
+.pdffolio-ls button.pdffolio-tab[aria-expanded=true]{background:var(--pn);color:#fff}
+.pdffolio-ls .pdffolio-pl-panel{margin:0 0 .5rem}
+.pdffolio-ls .pdffolio-pl-panel[hidden]{display:none}
+.pdffolio-ls .pdffolio-yl > [hidden]{display:none}
+.pdffolio-ls button.pdffolio-more{display:flex;margin:1.1rem auto 0;padding:.6rem 1.5rem;border:2px solid var(--pn);border-radius:980px;background:#fff;color:var(--pn);font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none;transition:background-color .3s,color .3s}
+.pdffolio-ls button.pdffolio-more:hover{background:var(--pn);color:#fff}
+.pdffolio-ls .pdffolio-pl-panel.pdffolio-scroll{max-height:min(30rem,70vh);overflow-y:auto;overscroll-behavior:contain;padding:.35rem;border:1px solid #D3E2F2;border-radius:16px;background:#fff}
+.pdffolio-ls .pdffolio-pl-panel.pdffolio-scroll:focus-visible{outline:3px solid var(--pg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pdffolio-ls button.pdffolio-more{transition:none}}

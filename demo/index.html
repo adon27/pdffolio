@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pdffolio demo</title>
+<link href="../dist/viewer.css" rel="stylesheet">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fff }
+  h1 { margin-bottom: .25rem }
+  p.lede { color: #555; margin-top: 0 }
+</style>
+</head>
+<body>
+<h1>pdffolio demo</h1>
+<p class="lede">Click a card to open it in the viewer. Run <code>npm run build</code> first, then serve this folder's parent (for example <code>npx serve .</code>) and open <code>/demo/</code>.</p>
+
+<h2>Cards</h2>
+<div class="pdffolio-yl">
+  <a class="pdffolio-yl-row" data-pdffolio-kick="Demo" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample document" href="./sample.pdf"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample document</span></span></a>
+  <a class="pdffolio-yl-row" data-pdffolio-kick="Demo" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample document (fingerprint checked)" data-pdffolio-sha256="sha256-vXGLukIzkVG5a/Zr11ev6GDC9VqqxiX1uryLZZhtyYQ=" href="./sample.pdf"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample document, fingerprint checked</span></span></a>
+  <a class="pdffolio-yl-row" data-pdffolio-kick="Demo" data-pdffolio-pdf="./sample.pdf" data-pdffolio-title="Sample document (flipbook)" data-pdffolio-flip href="./sample.pdf"><span class="pdffolio-yl-t"><span class="pdffolio-yl-y">Sample document as a flipbook</span></span></a>
+</div>
+
+<p>Make your own cards, grouped by year, with <a href="../dist/card-generator.html">the card generator</a>.</p>
+
+<script src="../dist/viewer.js" defer></script>
+</body>
+</html>

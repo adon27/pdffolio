@@ -1,0 +1,111 @@
+/* Flipbook view: two-page spreads on a dark desk, a leaf that bends as it turns. */
+.cvb-body{position:relative}
+.cvb-fl{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;overflow:hidden;outline:none;color:#fff;
+  background:radial-gradient(ellipse at 50% 38%,#3b4658 0%,#262e3b 62%,#1b212b 100%)}
+.cvb-fl[hidden],.cvb-fl [hidden]{display:none}
+.cvb-fl-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cvb-fl-msg{margin:0;padding:1rem;font-size:.95rem;text-align:center;color:#dfe6ef}
+.cvb-fl-book{position:relative;flex:none;width:var(--bw,0);height:var(--ph,0);perspective:calc(var(--pw,600px) * 3.4);
+  transform:translateX(var(--shift,0px));transition:transform .5s cubic-bezier(.3,.7,.2,1);touch-action:none;
+  -webkit-user-select:none;user-select:none;cursor:grab}
+.cvb-fl-book.cvb-fl-turning{transition:none;cursor:grabbing}
+.cvb-fl-pg{position:absolute;top:0;display:block;width:var(--pw);height:var(--ph);background:#fdfcf8;
+  box-shadow:0 14px 36px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+.cvb-fl-R{left:var(--spine)}
+.cvb-fl-L{left:calc(var(--spine) - var(--pw))}
+.cvb-fl-off{visibility:hidden}
+.cvb-fl-shL,.cvb-fl-shR{position:absolute;top:0;width:var(--pw);height:var(--ph);opacity:0;pointer-events:none}
+.cvb-fl-shR{left:var(--spine);background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 55%,transparent)}
+.cvb-fl-shL{left:calc(var(--spine) - var(--pw));background:linear-gradient(270deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 55%,transparent)}
+.cvb-fl-gut{position:absolute;top:0;left:calc(var(--spine) - var(--pw) * .05);width:calc(var(--pw) * .1);height:var(--ph);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.2) 50%,transparent)}
+.cvb-fl-edge .cvb-fl-gut,.cvb-fl-single .cvb-fl-gut,.cvb-fl-single .cvb-fl-shL,.cvb-fl-single .cvb-fl-L{display:none}
+.cvb-fl-leaf{position:absolute;top:0;left:var(--spine);width:var(--pw);height:var(--ph);transform-style:preserve-3d;pointer-events:none}
+.cvb-fl-s{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.cvb-fl-fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cvb-fl-bk{transform:rotateY(180deg)}
+.cvb-fl-fc canvas{display:block;width:100%;height:100%}
+.cvb-fl-sh{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.cvb-fl-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.4rem .8rem .8rem}
+.cvb-fl-pos{min-width:8.5rem;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.cvb-fl-hint{font-size:.78rem;color:#b9c4d3;margin-left:.6rem}
+.cvb-fl-btn{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.cvb-fl-btn:hover:not([aria-disabled="true"]){background:rgba(255,255,255,.26)}
+.cvb-fl-btn[aria-disabled="true"]{opacity:.35;cursor:default}
+.cvb-fl-btn:focus-visible{outline:2px solid #ffc34d;outline-offset:2px}
+.cvb-fl-btn .cvb-i,.cvb-fl-sndi .cvb-i{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cvb-fl-sndi{display:inline-flex}
+.cvb-fl-snd{margin-left:.4rem}
+.cvb-flip-on .cvb-zgrp,.cvb-flip-on .cvb-sep,.cvb-flip-on .cvb-acts [aria-controls="cvb-find"],.cvb-flip-on .cvb-acts [aria-controls="cvb-rail"]{display:none}
+.cvb-flip-on .cvb-menu .cvb-mrow,
+.cvb-flip-on .cvb-menu :is([data-act="fitw"],[data-act="fitp"],[data-act="search"],[data-act="thumbs"]){display:none}
+@media (max-width:620px){.cvb-fl-hint{display:none}.cvb-fl-pos{min-width:6.5rem}}
+@media (prefers-reduced-motion:reduce){.cvb-fl-book{transition:none}}
+.cvb-flip-on .cvb-menu{z-index:60}
+.cvb-flip-on .cvb-bar{position:relative;z-index:60}
+.cvb-flip-on .cvb-hint{display:none}
+.cvb-degraded .cvb-fl-toggle,.cvb-degraded .cvb-fl-mi{display:none}
+
+/* zoom controls, pan cursor and the full-screen mode that gives the pages the whole screen */
+.cvb-fl-wrap{touch-action:none}
+.cvb-fl-zoomed .cvb-fl-book{cursor:grab}
+.cvb-fl-panning,.cvb-fl-panning .cvb-fl-book{cursor:grabbing}
+.cvb-fl-zgrp{display:inline-flex;align-items:center;gap:.3rem;margin-left:.5rem}
+.cvb-fl-zlbl{min-width:3.4rem;height:2.1rem;padding:0 .5rem;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:.82rem;font-variant-numeric:tabular-nums;cursor:pointer}
+.cvb-fl-zlbl:hover{background:rgba(255,255,255,.26)}
+.cvb-fl-zlbl:focus-visible{outline:2px solid #ffc34d;outline-offset:2px}
+.cvb-fl-xfs{display:none;margin-left:.2rem}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar{position:absolute;top:0;left:0;right:0;z-index:60;transform:translateY(-105%);opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .22s ease,visibility 0s linear .34s}
+.cvb-shell.cvb-fl-topbar.cvb-flip-on:fullscreen .cvb-bar,.cvb-shell.cvb-fl-topbar.cvb-flip-on:-webkit-full-screen .cvb-bar,.cvb-shell.cvb-fl-topbar.cvb-flip-on.cvb-cinema .cvb-bar{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-xfs,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-xfs,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-xfs{display:inline-flex}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-hint,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-hint,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-hint{display:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;width:max-content;max-width:calc(100% - 16px);padding:.35rem .7rem;border-radius:1.6rem;background:rgba(18,24,34,.8);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .35s ease,transform .35s ease}
+.cvb-fl-idle .cvb-fl-bar{opacity:0;pointer-events:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-idle .cvb-fl-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-idle .cvb-fl-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-idle .cvb-fl-bar{transform:translate(-50%,10px)}
+@media (max-width:620px){.cvb-fl-btn{width:2.3rem;height:2.3rem}.cvb-fl-zgrp{margin-left:.2rem}.cvb-fl-snd{margin-left:.1rem}}
+/* phones in full screen: two even rows (previous, page, next / zoom, sound, exit) instead of one long row with two buttons left over on a second line */
+@media (max-width:560px){.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;justify-items:center;gap:.4rem .35rem;width:calc(100% - 16px);max-width:25rem;padding:.45rem .6rem}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(1),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(1),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(1){grid-area:1/1}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(2),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(2),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(2){grid-area:1/2/2/4;text-align:center;min-width:0}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(3),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(3),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(3){grid-area:1/4}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(4),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(4),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(4){grid-area:2/1/3/3;justify-self:start;margin-left:0}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(5),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(5),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(5){display:none}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(6),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(6),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(6){grid-area:2/3;margin-left:0}.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-bar > :nth-child(7),.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-bar > :nth-child(7),.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-bar > :nth-child(7){grid-area:2/4}}
+@media (prefers-reduced-motion:reduce){.cvb-fl-bar{transition:none}}
+
+/* pulsing hints in full screen: where the hidden toolbar is (top centre) and where to close (top right) */
+.cvb-fl-tophint,.cvb-fl-closehint{display:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-tophint,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-tophint,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-tophint{display:inline-flex;align-items:center;gap:.4rem;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9;padding:.34rem .9rem .34rem .65rem;border:1px solid rgba(255,195,77,.78);border-radius:999px;background:rgba(8,40,74,.84);color:#fff;font:700 .7rem/1 inherit;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:opacity .25s ease,background .2s ease}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-closehint,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-closehint{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:9;width:2.7rem;height:2.7rem;padding:0;border:1px solid rgba(255,195,77,.78);border-radius:50%;background:rgba(8,40,74,.84);color:#fff;cursor:pointer;transition:background .2s ease,transform .2s ease}
+
+.cvb-fl-tophint .cvb-i,.cvb-fl-closehint .cvb-i{width:1.05rem;height:1.05rem;fill:none;stroke:#ffc34d;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.cvb-fl-tophint::after,.cvb-fl-closehint::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid rgba(255,195,77,.9);pointer-events:none;animation:cvb-fl-ring 2.6s ease-out infinite}
+.cvb-fl-closehint::after{animation-delay:1.3s}
+.cvb-fl-tophint:hover,.cvb-fl-closehint:hover{background:rgba(12,77,139,.95)}
+.cvb-fl-closehint:hover{transform:scale(1.06)}
+.cvb-fl-tophint:focus-visible,.cvb-fl-closehint:focus-visible{outline:2px solid #ffc34d;outline-offset:3px}
+.cvb-shell.cvb-fl-topbar .cvb-fl-tophint{opacity:0;pointer-events:none}
+@keyframes cvb-fl-ring{0%{transform:scale(1);opacity:.85}65%{transform:scale(1.3,1.9);opacity:0}100%{transform:scale(1.3,1.9);opacity:0}}
+.cvb-fl-closehint::after{animation-name:cvb-fl-ring-round}
+@keyframes cvb-fl-ring-round{0%{transform:scale(1);opacity:.85}65%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cvb-fl-tophint::after,.cvb-fl-closehint::after{animation:none;opacity:.5}}
+
+/* full screen only: the toolbar is a slim vertical strip on the right edge, in place of the Close hint.
+   It floats over the pages (position:absolute), so the view never shifts, and slides in from the right. */
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar{z-index:40;top:calc(10px + 2.7rem + 10px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:calc(12px + env(safe-area-inset-right,0px));width:auto;max-height:calc(100% - 4.5rem - env(safe-area-inset-top,0px));overflow-y:auto;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.35rem;padding:.5rem .4rem;border:1px solid rgba(255,255,255,.35);border-radius:16px;transform:translateX(calc(100% + 24px));box-shadow:-10px 0 30px rgba(0,0,0,.35)}
+.cvb-shell.cvb-fl-topbar.cvb-flip-on:fullscreen .cvb-bar,.cvb-shell.cvb-fl-topbar.cvb-flip-on:-webkit-full-screen .cvb-bar,.cvb-shell.cvb-fl-topbar.cvb-flip-on.cvb-cinema .cvb-bar{transform:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar>*,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar>*,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar>*{flex-direction:column;align-items:center;margin:0;max-width:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-bk,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-bk,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-bk{display:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-t,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-t,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-t{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-sep,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-sep,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-sep{width:1.4rem;height:1px;margin:.1rem 0}
+/* the pulsing hint moves to the right edge, and the Close hint goes (Esc or the Full screen button leave full screen) */
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-closehint,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-closehint,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-closehint{display:none}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-fl-tophint,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-fl-tophint,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-tophint{top:calc(10px + env(safe-area-inset-top,0px));left:auto;right:calc(12px + env(safe-area-inset-right,0px));transform:none;width:2.7rem;height:2.7rem;padding:0;justify-content:center;border-radius:50%}
+.cvb-fl-tophint span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cvb-fl-tophint .cvb-i{transform:rotate(90deg)}
+.cvb-fl-tophint::after{animation-name:cvb-fl-ring-round}
+/* full-screen side strip on phones and tablets: the page counter stacks (box above, total below) so the strip stays slim and tidy */
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-count,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-count,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-count{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-num,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-num,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-num{width:2.4rem;min-width:0;padding:.2rem 0;text-align:center}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-of,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-of,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-of{font-size:.72rem;line-height:1;white-space:nowrap}
+.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-btn,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-btn,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-btn{width:2.5rem;height:2.5rem}
+/* full-screen fallback (no browser full screen): the reader's own round Close button stays in the top-right corner, so the show-toolbar button sits to its left instead of on top of it */
+@media (max-width:900px){.cvb-shell.cvb-flip-on.cvb-cinema .cvb-fl-tophint{right:calc(14px + 44px + 10px + env(safe-area-inset-right,0px))}}
+
+@media (max-width:560px){.cvb-shell.cvb-flip-on:fullscreen .cvb-bar,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar{top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));flex-direction:row;align-items:center;gap:.2rem;max-height:none;overflow:visible;padding:.25rem .35rem}.cvb-shell.cvb-flip-on:fullscreen .cvb-bar>*,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar>*,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar>*{flex-direction:row}.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-count,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-count,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-count{flex-direction:row;align-items:center;gap:.3rem}.cvb-shell.cvb-flip-on:fullscreen .cvb-bar .cvb-of,.cvb-shell.cvb-flip-on:-webkit-full-screen .cvb-bar .cvb-of,.cvb-shell.cvb-flip-on.cvb-cinema .cvb-bar .cvb-of{white-space:nowrap}}
+.cvb-fl-closehint{display:none!important}
