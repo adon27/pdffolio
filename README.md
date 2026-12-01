@@ -38,13 +38,13 @@ import 'pdffolio/viewer.css'
 ## Quick start
 
 ```html
-<link href="https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pdffolio@1/dist/viewer.css" rel="stylesheet">
 
 <a href="https://example.com/files/report.pdf"
    data-pdffolio-pdf="https://example.com/files/report.pdf"
    data-pdffolio-title="Annual report 2026">Annual report 2026</a>
 
-<script src="https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/pdffolio@1/dist/viewer.js" defer></script>
 ```
 
 Any element with `data-pdffolio-pdf` opens in the reader. Keep `href` pointing at the file, so the link still works if the script never loads.
@@ -205,7 +205,7 @@ window.__pdffolio.isOpen()
 ```js
 import { setViewerBase, warmOnIntent, openShared } from 'pdffolio/bridge'
 
-setViewerBase('https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist')
+setViewerBase('https://cdn.jsdelivr.net/npm/pdffolio@1/dist')
 warmOnIntent() // start loading when a pointer or keyboard focus reaches a PDF link
 
 button.addEventListener('click', () => openShared({ pdf: 'https://example.com/a.pdf', title: 'A document' }, button))

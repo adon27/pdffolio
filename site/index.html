@@ -428,9 +428,9 @@
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="n">01 · Add the files</span>
             <span class="seg" role="tablist" aria-label="Install from"><button type="button" role="tab" aria-selected="true" data-src="cdn">CDN</button><button type="button" role="tab" aria-selected="false" data-src="npm">npm</button></span></div>
 <pre class="code" data-panel="cdn"><button class="copy" type="button">Copy</button><code><span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span>
-  <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.css"</span><span class="t">&gt;</span>
+  <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/npm/pdffolio@1/dist/viewer.css"</span><span class="t">&gt;</span>
 <span class="t">&lt;script</span> <span class="a">defer</span>
-  <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist/viewer.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
+  <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/npm/pdffolio@1/dist/viewer.js"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
 <pre class="code" data-panel="npm" hidden><button class="copy" type="button">Copy</button><code><span class="c"># in your project</span>
 npm install pdffolio
 
@@ -456,7 +456,7 @@ npm install pdffolio
       </div>
       <div class="pin">
         <span class="n">Pin an exact version</span>
-<pre class="code code--one"><button class="copy" type="button">Copy</button><code><span class="t">&lt;script</span> <span class="a">defer</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/adon27/pdffolio@1.1.1/dist/viewer.js"</span>
+<pre class="code code--one"><button class="copy" type="button">Copy</button><code><span class="t">&lt;script</span> <span class="a">defer</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/npm/pdffolio@1.1.1/dist/viewer.js"</span>
         <span class="a">integrity</span>=<span class="s">"sha384-DOSz01Nsif1Lqo9hbDx2iYLEgm7C/49r8DD3C96BfP9iTZeAJtzw7wWnU/haQ7up"</span> <span class="a">crossorigin</span>=<span class="s">"anonymous"</span><span class="t">&gt;&lt;/script&gt;</span></code></pre>
       </div>
     </div>
@@ -490,7 +490,7 @@ npm install pdffolio
       <pre class="code code--one bridge"><button class="copy" type="button">Copy</button><code><span class="c">// React, Vue, Svelte or any bundled app: load the viewer on first use</span>
 <span class="t">import</span> { setViewerBase, warmOnIntent, openShared } <span class="t">from</span> <span class="s">'pdffolio/bridge'</span>
 
-setViewerBase(<span class="s">'https://cdn.jsdelivr.net/gh/adon27/pdffolio@1/dist'</span>)
+setViewerBase(<span class="s">'https://cdn.jsdelivr.net/npm/pdffolio@1/dist'</span>)
 warmOnIntent()
 openShared({ pdf: <span class="s">'/files/report.pdf'</span>, title: <span class="s">'Annual report'</span> })</code></pre>
     </div>
